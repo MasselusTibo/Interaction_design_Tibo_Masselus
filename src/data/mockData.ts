@@ -12,7 +12,7 @@ import type {
   StudySeries,
   Task,
 } from '../types'
-import { capitalize, formatLongDate, isSameDay, isSameWeek, pluralize } from '../utils/format'
+import { addDays, capitalize, formatLongDate, isSameDay, isSameWeek, pluralize } from '../utils/format'
 
 // Alle mock data van het dashboard zit in dit bestand en wordt via React-componenten gerenderd.
 
@@ -51,7 +51,35 @@ export const lessons: Lesson[] = [
   { id: 'vr-1', title: 'Creative Lab', room: 'Makerspace', type: 'labo', start: '2026-11-20T09:00', end: '2026-11-20T12:00' },
 ]
 
-export const firstExam: Exam = { course: 'Data Visualisation', start: '2027-01-08T09:00' }
+export const exams: Exam[] = [
+  { id: 'ex-datavis', course: 'Data Visualisation', room: 'GKG A.0.201', details: 'schriftelijk', start: '2027-01-08T09:00', end: '2027-01-08T12:00' },
+  { id: 'ex-frontend', course: 'Frontend Development', room: 'GKG B.3.012', details: 'project', start: '2027-01-12T13:00', end: '2027-01-12T17:00' },
+  { id: 'ex-ux', course: 'UX Design', room: 'GKG B.1.020', details: 'mondeling', start: '2027-01-15T09:00', end: '2027-01-15T10:00' },
+  { id: 'ex-backend', course: 'Backend Development', room: 'GKG B.2.204', details: 'jr 1 · herkansing', start: '2027-01-18T09:00', end: '2027-01-18T12:00' },
+]
+
+export const firstExam = exams[0]
+
+const LESSON_WEEKS = 13
+
+/** Alles in de agenda: het rooster van deze week herhaald over de 13 lesweken (zonder de test) + de examens. */
+export const calendarLessons: Lesson[] = [
+  ...Array.from({ length: LESSON_WEEKS }, (_, index) => index + 1).flatMap((week) =>
+    week === lessonWeek
+      ? lessons
+      : lessons
+          .filter((lesson) => lesson.type !== 'examen')
+          .map((lesson) => ({
+            ...lesson,
+            id: `${lesson.id}-wk${week}`,
+            start: addDays(lesson.start, (week - lessonWeek) * 7),
+            end: addDays(lesson.end, (week - lessonWeek) * 7),
+          })),
+  ),
+  ...exams.map(
+    ({ id, course, room, start, end }): Lesson => ({ id, title: course, room, type: 'examen', start, end }),
+  ),
+]
 
 export const weeklyStudyGoal = 15
 
@@ -183,7 +211,7 @@ export const screens: Record<ScreenId, ScreenMeta> = {
     id: 'agenda',
     label: 'Agenda',
     title: 'Agenda',
-    eyebrow: `Lesweek ${lessonWeek} · 16 tot 22 november`,
+    eyebrow: `Lesweek ${lessonWeek} · ${formatLongDate(NOW)}`,
   },
   vakken: {
     id: 'vakken',

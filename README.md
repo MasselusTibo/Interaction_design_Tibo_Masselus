@@ -24,7 +24,8 @@ Andere scripts:
 ```
 src/
   styles/      reset, design tokens (base + design laag), basisstijlen
-  components/  React-componenten
+  components/  gedeelde React-componenten (app-shell en UI)
+  screens/     één map per scherm, met eigen componenten en CSS
   data/        mock data (apart bestand, gerenderd via componenten)
   hooks/       herbruikbare hooks
 ```
@@ -43,19 +44,24 @@ Light/dark volgt de instelling van het besturingssysteem (`color-scheme: light d
 1. **Taak afvinken** (Overzicht, Weekdoelen, `GoalsCard.tsx`): het vakje drukt in, het vinkje tekent zichzelf, de taak wordt van links naar rechts doorgestreept en de voortgangsbalk schuift op. Nieuwe taken toevoegen kan ook. Alles wordt bewaard in `localStorage`.
 2. **Grafiek week / semester** (Overzicht, Studietijd, `StudyTimeCard.tsx`): bij een wissel groeien de balken van de custom SVG één voor één vanaf de x-as.
 
-Extra: deadlines filteren (rijen faden in en uit of schuiven naar hun nieuwe plek) en vakken openklappen (native `<details>`).
+Extra:
+
+- **Deadlines filteren** (Overzicht): rijen faden in en uit of schuiven naar hun nieuwe plek.
+- **Vakken openklappen** (Overzicht): native `<details>`.
+- **Agenda** (`screens/agenda/`): wisselen tussen dag, week en maand, en bladeren door de weken. Een les in de weekweergave opent haar details in een native `popover`.
 
 ## Nieuwe CSS features
 
-1. **Container queries** (`overview.css`): het raster van het Overzicht kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`).
-2. **`:has()`** (`ui.css`, `shell.css`, `overview.css`): chips, taken en de thema-schakelaar krijgen hun stijl van de verborgen native radio button of checkbox in de label, zonder extra classes uit React.
+1. **Container queries** (`overview.css`, `agenda.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`).
+2. **`:has()`** (`ui.css`, `shell.css`, `overview.css`, `agenda.css`): chips, taken, de dagkiezer en de thema-schakelaar krijgen hun stijl van de verborgen native radio button of checkbox in de label, zonder extra classes uit React.
 
-Ook gebruikt: cascade layers, `light-dark()`, `@starting-style`, `popover`, `reading-flow`, media query ranges en logical properties.
+Ook gebruikt: cascade layers, `light-dark()`, `@starting-style`, `popover`, anchor positioning (details van een les), scroll snapping (weekweergave op mobiel), `reading-flow`, media query ranges en logical properties.
 
 ## View transitions
 
 - **Wisselen tussen schermen** (`useHashRoute.ts` en `shell.css`): de inhoud faadt en schuift in, de navigatie blijft staan.
 - **Deadlines filteren** (`DeadlinesCard.tsx` en `overview.css`): elke rij heeft een eigen `view-transition-name`.
+- **Bladeren in de agenda** (`AgendaScreen.tsx` en `agenda.css`): de kalender schuift naar links als je vooruit gaat in de tijd, en naar rechts als je teruggaat.
 
 `withViewTransition.ts` start de overgang en slaat ze over bij `prefers-reduced-motion`.
 
@@ -66,5 +72,9 @@ Ook gebruikt: cascade layers, `light-dark()`, `@starting-style`, `popover`, `rea
 - Weekdoelen: het invoerveld voor een nieuwe taak staat er altijd, in plaats van achter een knop.
 - Grafiek: de oude balken zakken niet eerst weg; enkel de nieuwe groeien.
 - Vakken openklappen gebeurt met `<details>` en CSS in plaats van met een view transition.
+- Agenda, mobiel: ook hier staan knoppen voor vorige/volgende week en "Vandaag". In Figma kon je op mobiel niet naar een andere week.
+- Agenda: de maandweergave en de details van een les zijn niet uitgewerkt in Figma, en dus in dezelfde stijl bijgemaakt.
+- Agenda: vaknamen lopen over twee regels in plaats van afgekapt te worden, en boven de titel staat de datum van vandaag in plaats van de week (die staat al naast de knoppen).
+- Agenda: buiten deze week is het rooster een herhaling van deze week, over 13 lesweken.
 - Zoekveld en meldingen in de header hebben nog geen functie.
 - De andere schermen tonen nog een placeholder.

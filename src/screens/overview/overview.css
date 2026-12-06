@@ -210,28 +210,6 @@
     }
   }
 
-  .date-block {
-    display: grid;
-    place-content: center;
-    inline-size: var(--space-6);
-    block-size: var(--space-6);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-bg-subtle);
-    text-align: center;
-
-    .date-block__day {
-      font: var(--text-body-m-strong);
-      line-height: 1.25rem;
-    }
-
-    .date-block__month {
-      color: var(--color-text-secondary);
-      font: var(--text-label-s);
-      line-height: 1rem;
-      text-transform: uppercase;
-    }
-  }
-
   /* Filteren: elke rij is een eigen view transition, dus blijvende rijen schuiven naar hun plek */
   :root[data-transition='filter'] .deadline {
     view-transition-name: var(--transition-name);
@@ -257,75 +235,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
     animation: rise-in var(--duration-slow) var(--ease-out);
-  }
-
-  .lesson-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
-  }
-
-  .lesson {
-    display: flex;
-    gap: var(--space-2);
-    padding: var(--space-2);
-    border: var(--border-width-default) solid transparent;
-    border-radius: var(--radius-md);
-
-    .lesson__time {
-      display: grid;
-      align-content: start;
-      color: var(--color-text-secondary);
-      font: var(--text-caption);
-
-      > time:first-child {
-        color: var(--color-text-primary);
-        font: var(--text-body-m-strong);
-      }
-    }
-
-    .lesson__info {
-      flex: 1;
-      min-inline-size: 0;
-      overflow-wrap: anywhere;
-      padding-inline-start: var(--space-2);
-      border-inline-start: 3px solid var(--color-border-default);
-    }
-
-    .lesson__title {
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: var(--space-1);
-      font: var(--text-body-m-strong);
-    }
-
-    .lesson__meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-1);
-      color: var(--color-text-secondary);
-      font: var(--text-caption);
-
-      svg {
-        flex-shrink: 0;
-        inline-size: var(--size-icon-sm);
-        block-size: var(--size-icon-sm);
-      }
-
-      &.lesson__meta--now {
-        color: var(--color-text-brand);
-        font: var(--text-label-s);
-      }
-    }
-
-    &[data-now] {
-      border-color: var(--color-border-brand);
-      background-color: var(--color-bg-brand-subtle);
-
-      .lesson__info {
-        border-color: var(--color-bg-brand);
-      }
-    }
   }
 
   .exam {

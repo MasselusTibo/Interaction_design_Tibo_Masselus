@@ -51,8 +51,13 @@ export interface Lesson {
 }
 
 export interface Exam {
+  id: string
   course: string
+  room: string
+  /** bv. "schriftelijk" */
+  details: string
   start: string
+  end: string
 }
 
 export type StudyPeriod = 'week' | 'semester'

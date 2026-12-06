@@ -1,10 +1,9 @@
-import { Clock, MapPin } from 'lucide-react'
 import { useState } from 'react'
 import { Card } from '../../components/ui/Card'
 import { ChipGroup } from '../../components/ui/ChipGroup'
+import { LessonList } from '../../components/ui/LessonList'
 import { firstExam, lessons, NOW, todaysLessons } from '../../data/mockData'
-import type { Lesson } from '../../types'
-import { capitalize, daysBetween, formatLongDate, formatTime, isSameDay, minutesBetween } from '../../utils/format'
+import { capitalize, daysBetween, formatLongDate, formatTime, isSameDay } from '../../utils/format'
 
 type View = 'today' | 'week'
 
@@ -19,45 +18,6 @@ const weekDays = lessons
     label: capitalize(formatLongDate(first.start)),
     lessons: lessons.filter((lesson) => isSameDay(lesson.start, first.start)),
   }))
-
-function LessonItem({ lesson }: { lesson: Lesson }) {
-  const { title, room, type, start, end } = lesson
-  const isNow = start <= NOW && NOW < end
-  return (
-    <li className="lesson" data-now={isNow || undefined}>
-      <p className="lesson__time">
-        <time dateTime={start}>{formatTime(start)}</time>
-        <span className="visually-hidden"> tot </span>
-        <time dateTime={end}>{formatTime(end)}</time>
-      </p>
-      <div className="lesson__info">
-        <p className="lesson__title">
-          {title} <span className={`tag tag--${type}`}>{type}</span>
-        </p>
-        <p className="lesson__meta">
-          <MapPin aria-hidden="true" />
-          {room}
-        </p>
-        {isNow && (
-          <p className="lesson__meta lesson__meta--now">
-            <Clock aria-hidden="true" />
-            Nu bezig · nog {minutesBetween(NOW, end)} min
-          </p>
-        )}
-      </div>
-    </li>
-  )
-}
-
-function LessonList({ items }: { items: Lesson[] }) {
-  return (
-    <ol role="list" className="lesson-list">
-      {items.map((lesson) => (
-        <LessonItem key={lesson.id} lesson={lesson} />
-      ))}
-    </ol>
-  )
-}
 
 export function TodayCard() {
   const [view, setView] = useState<View>('today')

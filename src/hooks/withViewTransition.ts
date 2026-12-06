@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom'
 
 /** Bepaalt in CSS (:root[data-transition]) welke elementen apart animeren. */
-type TransitionKind = 'screen' | 'filter' | 'theme'
+type TransitionKind = 'screen' | 'filter' | 'theme' | 'agenda-next' | 'agenda-previous' | 'agenda-view'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

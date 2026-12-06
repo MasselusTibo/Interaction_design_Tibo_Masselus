@@ -2,13 +2,26 @@ import { useEffect, useRef } from 'react'
 import { screens } from '../../data/mockData'
 import { useHashRoute } from '../../hooks/useHashRoute'
 import { useTheme } from '../../hooks/useTheme'
+import { AgendaScreen } from '../../screens/agenda/AgendaScreen'
 import { OverviewScreen } from '../../screens/overview/OverviewScreen'
 import { ScreenPlaceholder } from '../../screens/ScreenPlaceholder'
+import type { ScreenMeta } from '../../types'
 import { AppBar } from './AppBar'
 import { BottomNav, MORE_MENU_ID } from './BottomNav'
 import { PageHeader } from './PageHeader'
 import { Sidebar } from './Sidebar'
 import './shell.css'
+
+function Screen({ meta }: { meta: ScreenMeta }) {
+  switch (meta.id) {
+    case 'overzicht':
+      return <OverviewScreen />
+    case 'agenda':
+      return <AgendaScreen />
+    default:
+      return <ScreenPlaceholder meta={meta} />
+  }
+}
 
 export function AppShell() {
   const screen = useHashRoute()
@@ -45,7 +58,7 @@ export function AppShell() {
       <main id="main" className="app__main" tabIndex={-1}>
         <PageHeader meta={meta} titleRef={titleRef} />
         <div className="app__screen" key={screen}>
-          {screen === 'overzicht' ? <OverviewScreen /> : <ScreenPlaceholder meta={meta} />}
+          <Screen meta={meta} />
         </div>
       </main>
 

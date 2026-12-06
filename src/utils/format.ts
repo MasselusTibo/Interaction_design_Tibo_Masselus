@@ -7,6 +7,16 @@ const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(),
 export const daysBetween = (from: string, to: string) =>
   Math.round((startOfDay(new Date(to)).getTime() - startOfDay(new Date(from)).getTime()) / DAY_MS)
 
+/** Telt dagen op bij een lokale datum; een eventueel tijdstip ("T08:30") blijft behouden. */
+export const addDays = (iso: string, days: number) => {
+  const [year, month, day] = iso.slice(0, 10).split('-').map(Number)
+  // Rekenen in UTC, zodat de wissel naar winteruur geen dag verschuift
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10) + iso.slice(10)
+}
+
+/** 0 = maandag, 6 = zondag */
+export const weekdayIndex = (iso: string) => (new Date(iso).getDay() + 6) % 7
+
 export const minutesBetween = (from: string, to: string) =>
   Math.round((new Date(to).getTime() - new Date(from).getTime()) / 60_000)
 
@@ -22,11 +32,28 @@ export const formatMonthShort = (iso: string) =>
 export const formatLongDate = (iso: string) =>
   new Date(iso).toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' })
 
+/** bv. "ma" */
+export const formatWeekdayShort = (iso: string) =>
+  new Date(iso).toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '')
+
+/** bv. "november 2026" */
+export const formatMonth = (iso: string) =>
+  new Date(iso).toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' })
+
+/** bv. "16 – 22 november 2026", of kort "16 – 22 nov" */
+export const formatRange = (from: string, to: string, style: 'long' | 'short' = 'long') =>
+  new Intl.DateTimeFormat(
+    LOCALE,
+    style === 'long' ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' },
+  )
+    .formatRange(new Date(from), new Date(to))
+    .replace(/\s*[–-]\s*/, ' – ')
+
 export const isSameDay = (a: string, b: string) => daysBetween(a, b) === 0
 
 /** Zondag telt als laatste dag van de week. */
 export const isSameWeek = (reference: string, iso: string) => {
-  const weekday = (new Date(reference).getDay() + 6) % 7
+  const weekday = weekdayIndex(reference)
   const offset = daysBetween(reference, iso)
   return offset >= -weekday && offset <= 6 - weekday
 }

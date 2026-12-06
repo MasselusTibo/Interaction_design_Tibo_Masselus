@@ -1,0 +1,608 @@
+@layer layout {
+  .agenda {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+
+    @container screen (width >= 44rem) {
+      gap: var(--space-4);
+    }
+
+    /* 12 kolommen: kalender 8, zijkolom 4. Pas als de dagen breed genoeg zijn voor de vaknamen */
+    @container screen (width >= 66rem) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+
+      > .agenda__toolbar {
+        grid-column: 1 / -1;
+      }
+
+      > .agenda__calendar {
+        grid-column: span 8;
+      }
+
+      > .agenda__aside {
+        grid-column: span 4;
+      }
+    }
+  }
+
+  .agenda__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .agenda__period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+
+    @container screen (width < 44rem) {
+      flex: 1 1 100%;
+    }
+
+    @container screen (width >= 44rem) {
+      gap: var(--space-2);
+    }
+  }
+
+  .agenda__aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+
+    /* Onder de kalender en genoeg plaats: kaarten naast elkaar */
+    @container screen (44rem <= width < 66rem) {
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: var(--space-4);
+    }
+  }
+}
+
+@layer components {
+  .agenda__label {
+    font: var(--text-body-m-strong);
+
+    .agenda__label-long {
+      display: none;
+    }
+
+    @container screen (width < 44rem) {
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    @container screen (width >= 44rem) {
+      font: var(--text-heading-h3);
+
+      .agenda__label-long {
+        display: inline;
+      }
+
+      .agenda__label-short {
+        display: none;
+      }
+    }
+  }
+
+  .agenda__empty {
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- Kleur per type: één plek, gebruikt in week, maand en legende ---------- */
+  .event--les {
+    --event-bg: var(--color-bg-info-subtle);
+    --event-accent: var(--color-text-info);
+  }
+
+  .event--labo {
+    --event-bg: var(--color-bg-success-subtle);
+    --event-accent: var(--color-text-success);
+  }
+
+  .event--examen {
+    --event-bg: var(--color-bg-danger-subtle);
+    --event-accent: var(--color-text-danger);
+  }
+
+  .event--online {
+    --event-bg: var(--color-bg-subtle);
+    --event-accent: var(--color-text-secondary);
+  }
+
+  .legend__item {
+    &.legend__item--event::before {
+      background: linear-gradient(to right, var(--event-accent) 50%, var(--event-bg) 50%);
+    }
+
+    &.legend__item--now::before {
+      inline-size: 1rem;
+      block-size: 2px;
+      border-radius: 0;
+      background-color: var(--color-text-danger);
+    }
+  }
+
+  /* ---------- Weekweergave ---------- */
+  .week {
+    --hour: 4rem;
+    --gutter: 3rem;
+    --column-min: 6rem;
+    --heading: 5rem;
+
+    display: grid;
+    grid-template-columns: var(--gutter) repeat(5, minmax(var(--column-min), 1fr));
+
+    /* Smal scherm: zijwaarts scrollen, de dagen klikken vast naast de uren */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline-start: var(--gutter);
+
+    @container screen (width < 44rem) {
+      --column-min: 8rem;
+    }
+
+    .week__hours {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 2;
+      display: grid;
+      grid-auto-rows: var(--hour);
+      align-content: start;
+      padding-block-start: var(--heading);
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .week__day {
+      position: relative;
+      scroll-snap-align: start;
+
+      &[data-today] {
+        .week__weekday {
+          color: var(--color-text-brand);
+        }
+
+        .week__number {
+          background-color: var(--color-bg-brand);
+          color: var(--color-text-on-brand);
+        }
+      }
+    }
+
+    .week__heading {
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      block-size: var(--heading);
+    }
+
+    .week__weekday {
+      color: var(--color-text-secondary);
+      font: var(--text-label-s);
+      text-transform: uppercase;
+    }
+
+    .week__number {
+      display: grid;
+      place-items: center;
+      inline-size: var(--space-5);
+      block-size: var(--space-5);
+      border-radius: var(--radius-full);
+    }
+
+    .week__body {
+      position: relative;
+      border-block-end: 1px solid var(--color-border-default);
+      border-inline-start: 1px solid var(--color-border-default);
+      /* Uurlijnen als herhalende achtergrond, dus zonder extra elementen */
+      background: linear-gradient(var(--color-border-default) 1px, transparent 1px) 0 0 / 100% var(--hour);
+    }
+
+    /* 10 uren van 4 kwartieren: elke les krijgt haar rij en hoogte via grid-row */
+    .week__events {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(40, calc(var(--hour) / 4));
+    }
+
+    .week__now {
+      position: absolute;
+      inset-block-start: calc(var(--now) * var(--hour) / 4 - 1px);
+      inset-inline: 0;
+      block-size: 2px;
+      background-color: var(--color-text-danger);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block-start: -3px;
+        inset-inline-start: -1px;
+        inline-size: var(--space-1);
+        block-size: var(--space-1);
+        border-radius: var(--radius-full);
+        background-color: inherit;
+      }
+    }
+  }
+
+  .event-slot {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: 0;
+    padding: 0 var(--space-1) var(--space-1);
+
+    @container screen (width < 70rem) {
+      padding-inline: calc(var(--space-1) / 2);
+    }
+
+    /* De les waarvan de details open staan blijft gemarkeerd */
+    &:has(:popover-open) .event {
+      outline: var(--border-width-focus) solid var(--event-accent);
+    }
+  }
+
+  .event {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    padding: calc(var(--space-1) / 2) calc(var(--space-1) / 2) 0 var(--space-1);
+    overflow: hidden;
+    border: 0;
+    border-inline-start: 0.25rem solid var(--event-accent);
+    border-radius: var(--radius-sm);
+    background-color: var(--event-bg);
+    color: var(--color-text-primary);
+    text-align: start;
+    transition: scale var(--duration-fast) var(--ease-out);
+
+    > * {
+      flex-shrink: 0;
+    }
+
+    .event__type {
+      color: var(--event-accent);
+      font: var(--text-label-s);
+      line-height: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    .event__title {
+      font: var(--text-body-m-strong);
+      line-height: 1.25rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* Les van een uur: titel op één regel, de rest staat in de popover */
+    &[data-short] {
+      .event__title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .event__meta {
+        display: none;
+      }
+    }
+
+    .event__meta {
+      overflow: hidden;
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover .event__title {
+      text-decoration: underline;
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+  }
+
+  /* ---------- Details van een les: native popover, vastgemaakt aan de les ---------- */
+  .event-details {
+    inline-size: min(21rem, 100vw - var(--space-4));
+    margin: auto;
+    padding: var(--space-2);
+    border: var(--border-width-default) solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-surface-raised);
+    color: var(--color-text-primary);
+
+    /* In- en uitfaden; @starting-style geeft de beginwaarde bij het openen */
+    opacity: 0;
+    translate: 0 calc(var(--space-1) * -1);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out),
+      display var(--duration-base) allow-discrete,
+      overlay var(--duration-base) allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      translate: 0 0;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 calc(var(--space-1) * -1);
+      }
+    }
+
+    /*
+     * Anchor positioning: de knop die de popover opent is vanzelf het anker.
+     * Zonder ondersteuning staat de popover in het midden van het scherm.
+     */
+    @supports (position-area: block-end) {
+      position-area: block-end;
+      position-try-fallbacks:
+        flip-block,
+        inline-end,
+        inline-start;
+      inset: auto;
+      margin: var(--space-1);
+    }
+
+    .event-details__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .event-details__title {
+      margin-block-end: var(--space-1);
+      font: var(--text-heading-h3);
+    }
+
+    .event-details__meta {
+      display: flex;
+      gap: var(--space-1);
+      color: var(--color-text-secondary);
+
+      svg {
+        flex-shrink: 0;
+        inline-size: var(--size-icon-sm);
+        block-size: 1lh;
+      }
+    }
+  }
+
+  /* ---------- Dagweergave ---------- */
+  .day-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .day-picker {
+    display: flex;
+    gap: var(--space-1);
+
+    .day-picker__day {
+      position: relative;
+      flex: 1;
+      display: grid;
+      justify-items: center;
+      min-inline-size: 0;
+      padding-block: var(--space-1);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-surface);
+      cursor: pointer;
+      transition:
+        background-color var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out);
+
+      &:hover {
+        background-color: var(--color-bg-brand-subtle);
+      }
+
+      &[data-today] {
+        color: var(--color-text-brand);
+      }
+
+      &:has(input:checked) {
+        background-color: var(--color-bg-brand);
+        color: var(--color-text-on-brand);
+      }
+
+      &:has(input:focus-visible) {
+        outline: var(--border-width-focus) solid var(--color-border-focus);
+        outline-offset: 2px;
+      }
+    }
+
+    .day-picker__weekday {
+      font: var(--text-label-s);
+    }
+
+    .day-picker__number {
+      font: var(--text-heading-h3);
+    }
+  }
+
+  /* ---------- Maandweergave ---------- */
+  .month-card {
+    @container screen (width < 44rem) {
+      padding: var(--space-1);
+    }
+  }
+
+  .month {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+
+    th {
+      padding-block: var(--space-1);
+      color: var(--color-text-secondary);
+      font: var(--text-label-s);
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 0;
+      border-block-start: 1px solid var(--color-border-default);
+      vertical-align: top;
+    }
+
+    .month__day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--space-1) / 2);
+      inline-size: 100%;
+      min-block-size: 4rem;
+      padding: calc(var(--space-1) / 2);
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: none;
+      color: var(--color-text-secondary);
+
+      @container screen (width >= 44rem) {
+        min-block-size: 7.5rem;
+      }
+    }
+
+    button.month__day {
+      color: var(--color-text-primary);
+      transition: background-color var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+
+    .month__number {
+      display: grid;
+      place-items: center;
+      inline-size: var(--space-4);
+      block-size: var(--space-4);
+      border-radius: var(--radius-full);
+      font: var(--text-body-m-strong);
+    }
+
+    [aria-current='date'] .month__number {
+      background-color: var(--color-bg-brand);
+      color: var(--color-text-on-brand);
+    }
+
+    .month__events {
+      display: flex;
+      justify-content: center;
+      gap: calc(var(--space-1) / 2);
+      inline-size: 100%;
+
+      @container screen (width >= 44rem) {
+        flex-direction: column;
+      }
+    }
+
+    /* Smal: een stip per les. Breed: de naam van het vak. */
+    .month__event {
+      inline-size: var(--space-1);
+      block-size: var(--space-1);
+      border-radius: var(--radius-full);
+      background-color: var(--event-accent);
+
+      .month__title {
+        display: none;
+      }
+
+      @container screen (width >= 44rem) {
+        inline-size: 100%;
+        block-size: auto;
+        padding-inline: calc(var(--space-1) / 2);
+        border-inline-start: 3px solid var(--event-accent);
+        border-radius: var(--radius-xs);
+        background-color: var(--event-bg);
+        font: var(--text-caption);
+        line-height: 1.25rem;
+        text-align: start;
+
+        .month__title {
+          display: block;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+
+  /* ---------- Examens ---------- */
+  .exam-item {
+    display: flex;
+    gap: var(--space-2);
+    padding-block: var(--space-1);
+
+    .date-block {
+      flex-shrink: 0;
+    }
+
+    .exam-item__meta {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+  }
+
+  /* ---------- View transition: de kalender schuift mee in de richting van de tijd ---------- */
+  :root[data-transition^='agenda'] .agenda__calendar {
+    view-transition-name: agenda;
+  }
+
+  :root[data-transition='agenda-next'] {
+    --agenda-shift: var(--space-6);
+  }
+
+  :root[data-transition='agenda-previous'] {
+    --agenda-shift: calc(var(--space-6) * -1);
+  }
+
+  /* Snel doorklikken blijft mogelijk terwijl de overgang loopt */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  /* Niet uitrekken als de twee weergaven een andere hoogte hebben */
+  ::view-transition-old(agenda),
+  ::view-transition-new(agenda) {
+    block-size: auto;
+  }
+
+  ::view-transition-old(agenda) {
+    animation: agenda-out var(--duration-fast) var(--ease-out) both;
+  }
+
+  ::view-transition-new(agenda) {
+    animation: agenda-in var(--duration-slow) var(--ease-out) both;
+  }
+}
+
+@keyframes agenda-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--agenda-shift, 0rem) * -1) 0;
+  }
+}
+
+@keyframes agenda-in {
+  from {
+    opacity: 0;
+    translate: var(--agenda-shift, 0rem) 0;
+  }
+}
