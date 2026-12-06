@@ -426,8 +426,28 @@
 
   /* ---------- View transition tussen schermen ---------- */
   /* withViewTransition() zet data-transition; zo animeert bij een schermwissel enkel de inhoud */
-  :root[data-transition='screen'] .app__screen {
-    view-transition-name: screen;
+  :root[data-transition^='screen'] {
+    .app__screen {
+      @media (width >= 64rem) {
+        view-transition-name: screen;
+      }
+    }
+
+    /* Mobiel: alles tussen de twee balken schuift mee, ook de titel en het zoekveld */
+    .app__main {
+      @media (width < 64rem) {
+        view-transition-name: swipe;
+      }
+    }
+  }
+
+  /* Kant waar het nieuwe scherm vandaan komt */
+  :root[data-transition='screen-next'] {
+    --swipe-from: 100vw;
+  }
+
+  :root[data-transition='screen-previous'] {
+    --swipe-from: -100vw;
   }
 
   /* De vaste balken apart vastleggen, anders schuift de inhoud er tijdens de overgang overheen */
@@ -448,11 +468,43 @@
   ::view-transition-new(screen) {
     animation: screen-in var(--duration-slow) var(--ease-out) both;
   }
+
+  /* Enkel horizontaal schuiven: de plaats en de hoogte van de groep animeren niet mee */
+  ::view-transition-group(swipe) {
+    animation: none;
+  }
+
+  ::view-transition-old(swipe),
+  ::view-transition-new(swipe) {
+    block-size: auto;
+  }
+
+  /* Zelfde duur en easing, zodat de twee schermen aan elkaar vast lijken te zitten */
+  ::view-transition-old(swipe) {
+    inset-block-start: calc(var(--scroll-before) * -1);
+    animation: swipe-out var(--duration-slow) var(--ease-out) both;
+  }
+
+  ::view-transition-new(swipe) {
+    animation: swipe-in var(--duration-slow) var(--ease-out) both;
+  }
 }
 
 @keyframes screen-out {
   to {
     opacity: 0;
+  }
+}
+
+@keyframes swipe-out {
+  to {
+    translate: calc(var(--swipe-from) * -1) 0;
+  }
+}
+
+@keyframes swipe-in {
+  from {
+    translate: var(--swipe-from) 0;
   }
 }
 

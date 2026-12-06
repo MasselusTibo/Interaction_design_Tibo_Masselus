@@ -76,7 +76,7 @@ Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cas
 
 ## View transitions
 
-- **Wisselen tussen schermen** (`useHashRoute.ts` en `shell.css`): de inhoud faadt en schuift in, de navigatie blijft staan.
+- **Wisselen tussen schermen** (`useHashRoute.ts` en `shell.css`): de inhoud faadt en schuift in, de navigatie blijft staan. Op mobiel schuift alles tussen de twee balken als bij een swipe: naar links als je verder gaat in de navigatie, naar rechts als je teruggaat.
 - **Deadlines filteren of sorteren** (`DeadlinesCard.tsx`, `DeadlinesScreen.tsx`) en **vakken filteren of sorteren** (`CoursesScreen.tsx`): elk item heeft een eigen `view-transition-name` (`.filter-item` in `ui.css`).
 - **Bladeren in de agenda** (`AgendaScreen.tsx` en `agenda.css`): de kalender schuift naar links als je vooruit gaat in de tijd, en naar rechts als je teruggaat.
 - **Data geladen** (`useScreenLoading.ts`): de skeleton vloeit over in de echte inhoud.

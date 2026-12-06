@@ -2,7 +2,8 @@ import { flushSync } from 'react-dom'
 
 /** Bepaalt in CSS (:root[data-transition]) welke elementen apart animeren. */
 type TransitionKind =
-  | 'screen'
+  | 'screen-next'
+  | 'screen-previous'
   | 'loaded'
   | 'filter'
   | 'theme'
@@ -29,6 +30,8 @@ export function withViewTransition(update: () => void, kind: TransitionKind) {
 
   const root = document.documentElement
   root.dataset.transition = kind
+  // Een nieuw scherm begint bovenaan; hiermee blijft het oude scherm in de overgang staan waar je was
+  root.style.setProperty('--scroll-before', `${window.scrollY}px`)
 
   const transition = document.startViewTransition(() => {
     flushSync(update)

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ScreenId } from '../types'
 import { withViewTransition } from './withViewTransition'
 
+/** Zelfde volgorde als in de navigatie: bepaalt naar welke kant een scherm schuift. */
 const SCREEN_IDS: ScreenId[] = [
   'overzicht',
   'agenda',
@@ -11,6 +12,10 @@ const SCREEN_IDS: ScreenId[] = [
   'berichten',
   'instellingen',
 ]
+
+/** Verder in de navigatie schuift naar links, terug naar rechts (zie shell.css). */
+const screenTransition = (from: ScreenId, to: ScreenId) =>
+  SCREEN_IDS.indexOf(to) > SCREEN_IDS.indexOf(from) ? 'screen-next' : 'screen-previous'
 
 interface Route {
   screen: ScreenId
@@ -38,7 +43,8 @@ export function useHashRoute(startScreen: ScreenId) {
       // Enkel routes (#/...) wisselen van scherm; ankers zoals #main (skip-link) niet.
       if (window.location.hash && !window.location.hash.startsWith('#/')) return
       const next = parseHash(window.location.hash, startScreen)
-      const kind = next.screen !== route.screen ? 'screen' : next.item ? 'message-open' : 'message-close'
+      const messageTransition = next.item ? 'message-open' : 'message-close'
+      const kind = next.screen === route.screen ? messageTransition : screenTransition(route.screen, next.screen)
       withViewTransition(() => setRoute(next), kind)
     }
     window.addEventListener('hashchange', onHashChange)
