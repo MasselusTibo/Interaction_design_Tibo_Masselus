@@ -72,6 +72,12 @@ export const isSameWeek = (reference: string, iso: string) => {
   return offset >= -weekday && offset <= 6 - weekday
 }
 
+export const initialsOf = (...names: string[]) =>
+  names
+    .map((name) => name.trim().charAt(0))
+    .join('')
+    .toUpperCase()
+
 export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 /** Decimale komma, bv. 3.5 wordt "3,5" */

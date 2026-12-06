@@ -1,7 +1,9 @@
 import { Bell } from 'lucide-react'
 import type { Ref } from 'react'
 import { student } from '../../data/mockData'
+import { useSettings } from '../../hooks/useSettings'
 import type { ScreenMeta } from '../../types'
+import { initialsOf } from '../../utils/format'
 import { Avatar } from '../ui/Avatar'
 import { IconButton } from '../ui/IconButton'
 import { SearchField } from '../ui/SearchField'
@@ -12,6 +14,7 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ meta, titleRef }: PageHeaderProps) {
+  const { firstName, lastName } = useSettings().profile
   return (
     <header className="page-header">
       <div className="page-header__titles">
@@ -27,10 +30,10 @@ export function PageHeader({ meta, titleRef }: PageHeaderProps) {
       <div className="page-header__account">
         <IconButton icon={Bell} label="Meldingen" />
         <div className="profile">
-          <Avatar initials={student.initials} size="l" />
+          <Avatar initials={initialsOf(firstName, lastName)} size="l" />
           <div className="profile__text">
             <p className="profile__name">
-              {student.firstName} {student.lastName}
+              {firstName} {lastName}
             </p>
             <p className="profile__meta">{student.program}</p>
           </div>

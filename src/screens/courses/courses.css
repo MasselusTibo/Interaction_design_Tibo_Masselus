@@ -141,80 +141,8 @@
     }
   }
 
-  /* ---------- Details: native <dialog>, schuift in van rechts (desktop) of van onder (mobiel) ---------- */
+  /* ---------- Details van een vak ---------- */
   .course-dialog {
-    --closed: 0 100%;
-
-    position: fixed;
-    inset: auto 0 0;
-    inline-size: 100%;
-    max-inline-size: none;
-    block-size: fit-content;
-    max-block-size: 90dvh;
-    margin: 0;
-    padding: var(--space-3);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 0;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    background-color: var(--color-bg-surface);
-    color: var(--color-text-primary);
-
-    translate: var(--closed);
-    transition:
-      translate var(--duration-slow) var(--ease-out),
-      display var(--duration-slow) allow-discrete,
-      overlay var(--duration-slow) allow-discrete;
-
-    @media (width >= 48rem) {
-      --closed: 100% 0;
-
-      inset: 0 0 0 auto;
-      inline-size: 28rem;
-      block-size: 100dvh;
-      max-block-size: none;
-      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
-    }
-
-    &[open] {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-      gap: var(--space-2);
-      translate: 0 0;
-
-      @starting-style {
-        translate: var(--closed);
-      }
-    }
-
-    &::backdrop {
-      background-color: rgb(0 0 0 / 0);
-      transition:
-        background-color var(--duration-slow) var(--ease-out),
-        display var(--duration-slow) allow-discrete,
-        overlay var(--duration-slow) allow-discrete;
-    }
-
-    &[open]::backdrop {
-      background-color: rgb(0 0 0 / 0.5);
-
-      @starting-style {
-        background-color: rgb(0 0 0 / 0);
-      }
-    }
-
-    h2 {
-      font: var(--text-heading-h2);
-    }
-
-    .course-dialog__header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-    }
-
     .course-dialog__section {
       display: grid;
       gap: var(--space-1);

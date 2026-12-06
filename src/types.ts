@@ -9,11 +9,29 @@ export type ScreenId =
 
 export type ThemePreference = 'light' | 'dark' | 'system'
 
-export interface Student {
+/** Wat de student zelf kan aanpassen */
+export interface Profile {
   firstName: string
   lastName: string
-  initials: string
+  email: string
+}
+
+export interface Student extends Profile {
   program: string
+  track: string
+}
+
+export type NotificationId = 'deadlines' | 'messages' | 'schedule' | 'weekly'
+
+export interface Settings {
+  profile: Profile
+  isCompact: boolean
+  startScreen: ScreenId
+  notifications: NotificationId[]
+  /** Uren per week */
+  weeklyGoal: number
+  /** Jaren waarvan de vakken op het Overzicht staan */
+  years: number[]
 }
 
 export interface ScreenMeta {

@@ -2,7 +2,8 @@ import type { CSSProperties } from 'react'
 import { useState } from 'react'
 import { Card } from '../../components/ui/Card'
 import { ChipGroup } from '../../components/ui/ChipGroup'
-import { studyTime } from '../../data/mockData'
+import { getStudyTime } from '../../data/mockData'
+import { useSettings } from '../../hooks/useSettings'
 import type { StudyPeriod, StudySeries } from '../../types'
 import { formatNumber } from '../../utils/format'
 
@@ -89,7 +90,7 @@ function BarChart({ series }: { series: StudySeries }) {
 
 export function StudyTimeCard() {
   const [period, setPeriod] = useState<StudyPeriod>('week')
-  const series = studyTime[period]
+  const series = getStudyTime(useSettings().weeklyGoal)[period]
 
   return (
     <Card

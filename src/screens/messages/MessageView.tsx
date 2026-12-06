@@ -2,9 +2,9 @@ import { ArrowLeft, Check, Mail } from 'lucide-react'
 import type { FormEvent, Ref } from 'react'
 import { useId, useState } from 'react'
 import { Avatar } from '../../components/ui/Avatar'
-import { student } from '../../data/mockData'
 import { screenHref } from '../../hooks/useHashRoute'
 import { useMessages } from '../../hooks/useMessages'
+import { useSettings } from '../../hooks/useSettings'
 import type { Message } from '../../types'
 import { formatMoment } from '../../utils/format'
 
@@ -16,11 +16,10 @@ interface MessageViewProps {
   onDraftChange: (draft: string) => void
 }
 
-const studentName = `${student.firstName} ${student.lastName}`
-
 export function MessageView({ message, titleRef, draft, onDraftChange }: MessageViewProps) {
   const { id, name, role, initials, subject, sentAt, body, attachment } = message
   const { unread, replies, setIsUnread, sendReply } = useMessages()
+  const { firstName, lastName } = useSettings().profile
   const [justSent, setJustSent] = useState(false)
   const titleId = useId()
   const replyId = useId()
@@ -50,7 +49,7 @@ export function MessageView({ message, titleRef, draft, onDraftChange }: Message
         <div>
           <p className="message-view__name">{name}</p>
           <p className="message-view__meta">
-            {role} · aan {studentName}
+            {role} · aan {firstName} {lastName}
           </p>
         </div>
         <time className="message-view__meta" dateTime={sentAt}>

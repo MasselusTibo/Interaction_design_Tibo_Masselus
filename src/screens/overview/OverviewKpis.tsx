@@ -1,10 +1,11 @@
 import { BookOpen, ChartLine, Clock, Target } from 'lucide-react'
 import type { Kpi } from '../../components/ui/KpiList'
 import { KpiList } from '../../components/ui/KpiList'
-import { average, credits, nextDeadline, NOW, studiedThisWeek, weeklyStudyGoal } from '../../data/mockData'
+import { average, credits, nextDeadline, NOW, studiedThisWeek } from '../../data/mockData'
+import { useSettings } from '../../hooks/useSettings'
 import { daysBetween, formatNumber, pluralize } from '../../utils/format'
 
-const kpis: Kpi[] = [
+const fixedKpis: Kpi[] = [
   {
     label: 'Volgende deadline',
     value: nextDeadline ? `over ${pluralize(daysBetween(NOW, nextDeadline.due), 'dag', 'dagen')}` : 'geen',
@@ -28,15 +29,18 @@ const kpis: Kpi[] = [
     noteTone: 'success',
     icon: ChartLine,
   },
-  {
-    label: 'Studietijd deze week',
-    value: `${formatNumber(studiedThisWeek)}u / ${weeklyStudyGoal}u`,
-    note: `Nog ${formatNumber(weeklyStudyGoal - studiedThisWeek)}u tot je weekdoel`,
-    tone: 'success',
-    icon: BookOpen,
-  },
 ]
 
 export function OverviewKpis() {
-  return <KpiList items={kpis} className="overview__kpis" />
+  const { weeklyGoal } = useSettings()
+  const hoursLeft = weeklyGoal - studiedThisWeek
+  const studyKpi: Kpi = {
+    label: 'Studietijd deze week',
+    value: `${formatNumber(studiedThisWeek)}u / ${weeklyGoal}u`,
+    note: hoursLeft > 0 ? `Nog ${formatNumber(hoursLeft)}u tot je weekdoel` : 'Weekdoel behaald',
+    tone: 'success',
+    icon: BookOpen,
+  }
+
+  return <KpiList items={[...fixedKpis, studyKpi]} className="overview__kpis" />
 }

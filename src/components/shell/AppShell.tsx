@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { screens } from '../../data/mockData'
 import { MessagesContext, useMessagesState } from '../../hooks/useMessages'
 import { useHashRoute } from '../../hooks/useHashRoute'
+import { SettingsContext, useSettingsState } from '../../hooks/useSettings'
 import { useTheme } from '../../hooks/useTheme'
 import { AgendaScreen } from '../../screens/agenda/AgendaScreen'
 import { CoursesScreen } from '../../screens/courses/CoursesScreen'
@@ -9,16 +10,23 @@ import { DeadlinesScreen } from '../../screens/deadlines/DeadlinesScreen'
 import { MessagesScreen } from '../../screens/messages/MessagesScreen'
 import { OverviewScreen } from '../../screens/overview/OverviewScreen'
 import { ResultsScreen } from '../../screens/results/ResultsScreen'
-import { ScreenPlaceholder } from '../../screens/ScreenPlaceholder'
-import type { ScreenMeta } from '../../types'
+import { SettingsScreen } from '../../screens/settings/SettingsScreen'
+import type { ScreenId, ThemePreference } from '../../types'
 import { AppBar } from './AppBar'
 import { BottomNav, MORE_MENU_ID } from './BottomNav'
 import { PageHeader } from './PageHeader'
 import { Sidebar } from './Sidebar'
 import './shell.css'
 
-function Screen({ meta, item }: { meta: ScreenMeta; item?: string }) {
-  switch (meta.id) {
+interface ScreenProps {
+  id: ScreenId
+  item?: string
+  theme: ThemePreference
+  onThemeChange: (theme: ThemePreference) => void
+}
+
+function Screen({ id, item, theme, onThemeChange }: ScreenProps) {
+  switch (id) {
     case 'overzicht':
       return <OverviewScreen />
     case 'agenda':
@@ -31,13 +39,14 @@ function Screen({ meta, item }: { meta: ScreenMeta; item?: string }) {
       return <ResultsScreen />
     case 'berichten':
       return <MessagesScreen openId={item} />
-    default:
-      return <ScreenPlaceholder meta={meta} />
+    case 'instellingen':
+      return <SettingsScreen theme={theme} onThemeChange={onThemeChange} />
   }
 }
 
 export function AppShell() {
-  const { screen, item } = useHashRoute()
+  const settings = useSettingsState()
+  const { screen, item } = useHashRoute(settings.startScreen)
   const messages = useMessagesState()
   const [theme, setTheme] = useTheme()
   // Het aantal ongelezen berichten verandert terwijl je de app gebruikt
@@ -67,24 +76,26 @@ export function AppShell() {
   }, [screen, item])
 
   return (
-    <MessagesContext value={messages}>
-      <div className="app">
-        <a className="skip-link" href="#main">
-          Naar de inhoud
-        </a>
+    <SettingsContext value={settings}>
+      <MessagesContext value={messages}>
+        <div className="app" data-compact={settings.isCompact || undefined}>
+          <a className="skip-link" href="#main">
+            Naar de inhoud
+          </a>
 
-        <Sidebar current={screen} theme={theme} onThemeChange={setTheme} />
-        <AppBar />
+          <Sidebar current={screen} theme={theme} onThemeChange={setTheme} />
+          <AppBar />
 
-        <main id="main" className="app__main" tabIndex={-1}>
-          <PageHeader meta={meta} titleRef={titleRef} />
-          <div className="app__screen" key={screen}>
-            <Screen meta={meta} item={item} />
-          </div>
-        </main>
+          <main id="main" className="app__main" tabIndex={-1}>
+            <PageHeader meta={meta} titleRef={titleRef} />
+            <div className="app__screen" key={screen}>
+              <Screen id={screen} item={item} theme={theme} onThemeChange={setTheme} />
+            </div>
+          </main>
 
-        <BottomNav current={screen} />
-      </div>
-    </MessagesContext>
+          <BottomNav current={screen} />
+        </div>
+      </MessagesContext>
+    </SettingsContext>
   )
 }

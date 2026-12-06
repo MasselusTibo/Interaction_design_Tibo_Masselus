@@ -1,0 +1,206 @@
+@layer layout {
+  .settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3) var(--space-4);
+
+    /* 12 kolommen: instellingen 8, traject en account 4 */
+    @container screen (width >= 56rem) {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    }
+  }
+
+  .settings__column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+@layer components {
+  /* ---------- Profiel ---------- */
+  .profile-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-2) var(--space-3);
+
+    .profile-card__text {
+      flex: 1 1 12rem;
+      min-inline-size: 0;
+      color: var(--color-text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .profile-card__name {
+      color: var(--color-text-primary);
+      font: var(--text-body-l);
+    }
+
+    .profile-card__track {
+      font: var(--text-caption);
+    }
+  }
+
+  /* ---------- Rij met een instelling ---------- */
+  .settings__card {
+    container: settings-card / inline-size;
+    gap: 0;
+  }
+
+  .setting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-2);
+
+    & + .setting {
+      border-block-start: var(--border-width-default) solid var(--color-border-default);
+    }
+
+    .setting__text {
+      display: grid;
+      flex: 1 1 12rem;
+      min-inline-size: 0;
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .setting__label {
+      color: var(--color-text-primary);
+      font: var(--text-body-m-strong);
+    }
+
+    h3 {
+      color: var(--color-text-primary);
+    }
+
+    .select {
+      inline-size: 12.5rem;
+    }
+
+    /* Smal: de bediening onder de uitleg, behalve een schakelaar */
+    @container settings-card (width < 34rem) {
+      &:not(.setting--switch) > .setting__text {
+        flex-basis: 100%;
+      }
+
+      .select {
+        inline-size: 100%;
+      }
+    }
+
+    &.setting--switch {
+      flex-wrap: nowrap;
+      cursor: pointer;
+    }
+  }
+
+  /* ---------- Schakelaar ---------- */
+  .switch {
+    appearance: none;
+    flex-shrink: 0;
+    inline-size: var(--space-6);
+    block-size: var(--space-4);
+    margin: 0;
+    padding: var(--space-1);
+    border-radius: var(--radius-full);
+    background-color: var(--color-border-strong);
+    cursor: pointer;
+    transition: background-color var(--duration-base) var(--ease-out);
+
+    /* De knop rekt uit als je drukt en glijdt dan naar de andere kant */
+    &::before {
+      content: '';
+      display: block;
+      inline-size: var(--space-2);
+      block-size: var(--space-2);
+      border-radius: var(--radius-full);
+      background-color: var(--color-bg-surface);
+      transition:
+        margin var(--duration-base) var(--ease-out),
+        inline-size var(--duration-base) var(--ease-out);
+    }
+
+    &:checked {
+      background-color: var(--color-bg-brand);
+
+      &::before {
+        margin-inline-start: var(--space-2);
+      }
+    }
+  }
+
+  .setting--switch:active .switch {
+    &::before {
+      inline-size: var(--space-3);
+    }
+
+    &:checked::before {
+      margin-inline-start: var(--space-1);
+    }
+  }
+
+  /* ---------- Jouw traject en account ---------- */
+  .track-card {
+    background-color: var(--color-bg-brand-subtle);
+
+    .button {
+      align-self: start;
+    }
+  }
+
+  .account-list {
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      inline-size: calc(100% + var(--space-2));
+      min-block-size: var(--size-touch-target);
+      margin-inline: calc(var(--space-1) * -1);
+      padding-inline: var(--space-1);
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: none;
+      text-align: start;
+      transition: background-color var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+    }
+
+    svg {
+      flex-shrink: 0;
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+    }
+
+    .account-list__sign-out {
+      color: var(--color-text-danger);
+      font: var(--text-body-m-strong);
+    }
+  }
+
+  /* ---------- Formulieren in een venster ---------- */
+  .dialog-form {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .dialog-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block-start: var(--space-1);
+  }
+
+  .button--danger {
+    border-color: var(--color-text-danger);
+    color: var(--color-text-danger);
+  }
+}

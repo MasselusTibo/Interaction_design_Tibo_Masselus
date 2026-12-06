@@ -53,13 +53,14 @@ Extra:
 - **Deadlines** (`screens/deadlines/`): filteren op status en vak, en sorteren op datum, vak of gewicht. Een deadline klapt open met native `<details>`; stappen afvinken doet de voortgangsbalk meegroeien en wordt bewaard.
 - **Resultaten** (`screens/results/`): de lijngrafiek (custom SVG) tekent zichzelf van links naar rechts. De tabel wordt op een smalle kaart een lijst, met enkel CSS.
 - **Berichten** (`screens/messages/`): elk bericht heeft een eigen URL. De markering in de lijst glijdt naar het bericht dat je opent. Een antwoord komt omhoog uit het tekstvak en de knop wordt een vinkje. Gelezen/ongelezen en antwoorden worden bewaard (er wordt niets echt verstuurd), en de teller in de navigatie telt mee.
+- **Instellingen** (`screens/settings/`): elke wijziging geldt meteen en wordt bewaard. De schakelaars zijn native checkboxes waarvan de knop uitrekt en verschuift. Thema, compacte weergave, startpagina, weekdoel (grafiek en kerncijfer) en de jaren (Mijn vakken) werken echt door in de app. "Afmelden" wist alles wat bewaard is, handig om opnieuw te beginnen.
 
 ## Nieuwe CSS features
 
 1. **Container queries** (`overview.css`, `agenda.css`, `deadlines.css`, `results.css`, `messages.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`), en de resultatentabel wordt een lijst als haar kaart smal is (`@container results-table`).
 2. **`:has()`** (`ui.css`, `shell.css`, `overview.css`, `agenda.css`): chips, taken, de dagkiezer en de thema-schakelaar krijgen hun stijl van de verborgen native radio button of checkbox in de label, zonder extra classes uit React.
 
-Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cascade layers, `light-dark()`, `@starting-style`, `popover`, anchor positioning (details van een les, markering in Berichten), `field-sizing` (tekstvak dat meegroeit), scroll snapping (weekweergave op mobiel), `reading-flow`, media query ranges en logical properties.
+Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cascade layers, `light-dark()`, `@starting-style`, `popover`, anchor positioning (details van een les, markering in Berichten), `field-sizing` (tekstvak dat meegroeit), `:user-invalid` (foutstijl pas na het invullen), scroll snapping (weekweergave op mobiel), `reading-flow`, media query ranges en logical properties.
 
 ## View transitions
 
@@ -91,5 +92,7 @@ Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cas
 - Berichten, mobiel: in Figma was enkel de lijst uitgewerkt. Een bericht opent er op de plaats van de lijst, met een link terug. De lijst toont daar geen gekozen bericht.
 - Berichten: de inhoud van de andere berichten en de verstuurde antwoorden zijn bijgemaakt. De bijlage is een echte, kleine pdf, dus de grootte verschilt van Figma.
 - Berichten: is het bericht nog ongelezen, dan staat er "Markeer als gelezen" op de knop.
-- Zoekveld en meldingen in de header hebben nog geen functie.
-- Instellingen toont nog een placeholder.
+- Instellingen: de vensters achter "Profiel bewerken", "Wachtwoord wijzigen" en "Afmelden" waren niet uitgewerkt in Figma. Er is geen server, dus het wachtwoord wordt niet echt gewijzigd.
+- Instellingen: "Gekoppelde agenda (iCal)" is "Agenda downloaden (iCal)" geworden, en downloadt het rooster als `.ics`-bestand.
+- Instellingen: de app bestaat enkel in het Nederlands, dus Engels staat uit in de keuzelijst. De keuzes bij Meldingen worden bewaard, maar er worden geen meldingen verstuurd.
+- Zoekveld en meldingen in de header hebben geen functie.

@@ -223,10 +223,6 @@
     }
   }
 
-  .placeholder p {
-    color: var(--color-text-secondary);
-  }
-
   /* ---------- Chips (radio buttons) ---------- */
   .chip-group {
     display: flex;
@@ -623,6 +619,7 @@
     background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
     font: var(--text-body-m-strong);
+    text-decoration: none;
     transition: background-color var(--duration-fast) var(--ease-out);
 
     &:hover {
@@ -890,6 +887,10 @@
       color: var(--color-text-primary);
     }
 
+    option:disabled {
+      color: var(--color-text-tertiary);
+    }
+
     /* Customizable select: de native keuzelijst in onze stijl. Andere browsers tonen hun eigen lijst. */
     @supports (appearance: base-select) {
       select,
@@ -948,6 +949,103 @@
     }
   }
 
+  /* ---------- Venster: native <dialog>, schuift in van rechts (desktop) of van onder (mobiel) ---------- */
+  .dialog {
+    --closed: 0 100%;
+
+    position: fixed;
+    inset: auto 0 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: fit-content;
+    max-block-size: 90dvh;
+    margin: 0;
+    padding: var(--space-3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+
+    translate: var(--closed);
+    transition:
+      translate var(--duration-slow) var(--ease-out),
+      display var(--duration-slow) allow-discrete,
+      overlay var(--duration-slow) allow-discrete;
+
+    @media (width >= 48rem) {
+      --closed: 100% 0;
+
+      inset: 0 0 0 auto;
+      inline-size: 28rem;
+      block-size: 100dvh;
+      max-block-size: none;
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    }
+
+    &[open] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: var(--space-2);
+      translate: 0 0;
+
+      @starting-style {
+        translate: var(--closed);
+      }
+    }
+
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0);
+      transition:
+        background-color var(--duration-slow) var(--ease-out),
+        display var(--duration-slow) allow-discrete,
+        overlay var(--duration-slow) allow-discrete;
+    }
+
+    &[open]::backdrop {
+      background-color: rgb(0 0 0 / 0.5);
+
+      @starting-style {
+        background-color: rgb(0 0 0 / 0);
+      }
+    }
+
+    h2 {
+      font: var(--text-heading-h2);
+    }
+
+    .dialog__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+  }
+
+  /* ---------- Invoerveld met label ---------- */
+  .field {
+    display: grid;
+    gap: var(--space-1);
+    font: var(--text-body-m-strong);
+
+    input {
+      inline-size: 100%;
+      min-block-size: var(--size-touch-target);
+      padding-inline: var(--space-2);
+      border: var(--border-width-default) solid var(--color-border-strong);
+      border-radius: var(--radius-full);
+      background-color: var(--color-bg-surface);
+      font: var(--text-label-m);
+
+      /* :user-invalid: pas rood nadat je het veld hebt ingevuld, niet al bij het openen */
+      &:user-invalid {
+        border-color: var(--color-text-danger);
+      }
+    }
+  }
+
   /* Filteren: elk item is een eigen view transition, dus blijvende items schuiven naar hun plek */
   :root[data-transition='filter'] .filter-item {
     view-transition-name: var(--transition-name);
@@ -979,5 +1077,45 @@
   to {
     opacity: 0;
     scale: 0.96;
+  }
+}
+
+/* ---------- Compacte weergave (Instellingen) ---------- */
+/* Minder witruimte, maar knoppen en velden blijven 48px: groot genoeg om aan te tikken */
+@layer utilities {
+  .app[data-compact] {
+    .app__screen > *,
+    .app__screen > * > :not(.card) {
+      row-gap: var(--space-2);
+    }
+
+    .card,
+    .course-card {
+      gap: var(--space-1);
+      padding: var(--space-2);
+    }
+
+    .message,
+    .lesson,
+    .deadline__link,
+    .deadline-item summary,
+    .setting {
+      padding-block: var(--space-1);
+    }
+
+    /* De tabel is op een smalle kaart een lijst: dan heeft de rij witruimte, niet de cel */
+    .results-table tbody {
+      @container results-table (width >= 36rem) {
+        :is(th, td) {
+          padding-block: var(--space-1);
+        }
+      }
+
+      @container results-table (width < 36rem) {
+        tr {
+          padding-block: var(--space-1);
+        }
+      }
+    }
   }
 }

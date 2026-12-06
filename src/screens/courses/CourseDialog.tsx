@@ -41,8 +41,8 @@ export function CourseDialog({ id, course }: { id: string; course: Course }) {
 
   return (
     // closedby="any": ook sluiten met een klik naast het venster. Escape en de focus regelt de browser.
-    <dialog id={id} className="course-dialog" aria-labelledby={titleId} closedby="any">
-      <div className="course-dialog__header">
+    <dialog id={id} className="dialog course-dialog" aria-labelledby={titleId} closedby="any">
+      <div className="dialog__header">
         <CourseTags course={course} />
         <IconButton icon={X} label="Sluiten" command="close" commandfor={id} />
       </div>

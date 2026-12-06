@@ -9,13 +9,14 @@ import type {
   Message,
   ScreenId,
   ScreenMeta,
+  Settings,
   Student,
   StudyPeriod,
   StudySeries,
   Task,
   YearCredits,
 } from '../types'
-import { addDays, capitalize, formatLongDate, isSameDay, isSameWeek, pluralize } from '../utils/format'
+import { addDays, capitalize, formatLongDate, formatNumber, isSameDay, isSameWeek, pluralize } from '../utils/format'
 
 // Alle mock data van het dashboard zit in dit bestand en wordt via React-componenten gerenderd.
 
@@ -26,8 +27,9 @@ export const lessonWeek = 9
 export const student: Student = {
   firstName: 'Noor',
   lastName: 'Peeters',
-  initials: 'NP',
+  email: 'noor.peeters@student.example.be',
   program: 'MCT jr 2 · + 2 vakken jr 1',
+  track: 'Bachelor MCT · individueel traject',
 }
 
 export const deadlines: Deadline[] = [
@@ -297,43 +299,59 @@ export const calendarLessons: Lesson[] = [
   ),
 ]
 
-export const weeklyStudyGoal = 15
+export const initialSettings: Settings = {
+  profile: { firstName: student.firstName, lastName: student.lastName, email: student.email },
+  isCompact: false,
+  startScreen: 'overzicht',
+  notifications: ['deadlines', 'messages', 'schedule'],
+  weeklyGoal: 15,
+  years: [1, 2],
+}
 
-export const studyTime: Record<StudyPeriod, StudySeries> = {
-  week: {
-    points: [
-      { label: 'di 10', hours: 2 },
-      { label: 'wo 11', hours: 3.5 },
-      { label: 'do 12', hours: 1.5 },
-      { label: 'vr 13', hours: 0 },
-      { label: 'za 14', hours: 1 },
-      { label: 'zo 15', hours: 2 },
-      { label: 'ma 16', hours: 1, isCurrent: true },
-    ],
-    goal: 2,
-    goalLabel: 'Dagdoel 2u',
-    axisMax: 4,
-    axisStep: 1,
-    summary: '11u gestudeerd · weekdoel 15u (gemiddeld 2u per dag)',
-    pastLabel: 'Afgelopen dagen',
-    currentLabel: 'Vandaag',
-    columnLabel: 'Dag',
-  },
-  semester: {
-    points: [9, 12, 14, 10, 13, 15, 8, 12, 11].map((hours, index) => ({
-      label: `wk ${index + 1}`,
-      hours,
-      isCurrent: index === 8,
-    })),
-    goal: weeklyStudyGoal,
-    goalLabel: 'Weekdoel 15u',
-    axisMax: 16,
-    axisStep: 4,
-    summary: '104u gestudeerd in 9 weken · gemiddeld 11,6u per week',
-    pastLabel: 'Afgelopen weken',
-    currentLabel: 'Deze week',
-    columnLabel: 'Lesweek',
-  },
+const studyWeek: StudySeries['points'] = [
+  { label: 'di 10', hours: 2 },
+  { label: 'wo 11', hours: 3.5 },
+  { label: 'do 12', hours: 1.5 },
+  { label: 'vr 13', hours: 0 },
+  { label: 'za 14', hours: 1 },
+  { label: 'zo 15', hours: 2 },
+  { label: 'ma 16', hours: 1, isCurrent: true },
+]
+
+export const studiedThisWeek = studyWeek.reduce((sum, point) => sum + point.hours, 0)
+
+/** Gegevens voor de grafiek Studietijd; het weekdoel komt uit de instellingen. */
+export const getStudyTime = (weeklyGoal: number): Record<StudyPeriod, StudySeries> => {
+  // Op een half uur afgerond
+  const dailyGoal = Math.round((weeklyGoal / 7) * 2) / 2
+  return {
+    week: {
+      points: studyWeek,
+      goal: dailyGoal,
+      goalLabel: `Dagdoel ${formatNumber(dailyGoal)}u`,
+      axisMax: 4,
+      axisStep: 1,
+      summary: `${formatNumber(studiedThisWeek)}u gestudeerd · weekdoel ${weeklyGoal}u (gemiddeld ${formatNumber(dailyGoal)}u per dag)`,
+      pastLabel: 'Afgelopen dagen',
+      currentLabel: 'Vandaag',
+      columnLabel: 'Dag',
+    },
+    semester: {
+      points: [9, 12, 14, 10, 13, 15, 8, 12, 11].map((hours, index) => ({
+        label: `wk ${index + 1}`,
+        hours,
+        isCurrent: index === 8,
+      })),
+      goal: weeklyGoal,
+      goalLabel: `Weekdoel ${weeklyGoal}u`,
+      axisMax: Math.max(16, Math.ceil(weeklyGoal / 4) * 4),
+      axisStep: 4,
+      summary: '104u gestudeerd in 9 weken · gemiddeld 11,6u per week',
+      pastLabel: 'Afgelopen weken',
+      currentLabel: 'Deze week',
+      columnLabel: 'Lesweek',
+    },
+  }
 }
 
 export const PASS_SCORE = 10
@@ -666,16 +684,21 @@ export const countDeadlines = (status: DeadlineStatus) =>
 
 export const todaysLessons = lessons.filter((lesson) => isSameDay(NOW, lesson.start))
 
-/** De drie vakken op het Overzicht */
-export const featuredCourses = courses.filter((course) => ['frontend', 'datavis', 'backend'].includes(course.id))
+const FEATURED = ['frontend', 'datavis', 'backend']
+const MAX_FEATURED = 3
+
+/** Maximaal drie vakken voor het Overzicht, uit de jaren die je koos in de instellingen */
+export const featuredCourses = (years: number[]) => {
+  const inYears = courses.filter((course) => years.includes(course.year) && course.score !== null)
+  const isFeatured = (course: Course) => FEATURED.includes(course.id)
+  return [...inYears.filter(isFeatured), ...inYears.filter((course) => !isFeatured(course))].slice(0, MAX_FEATURED)
+}
 
 /** Lessen van een vak die nog moeten beginnen, de eerstvolgende eerst */
 export const upcomingLessons = (course: Course) =>
   calendarLessons.filter((lesson) => lesson.title === course.name && lesson.type !== 'examen' && lesson.start > NOW)
 
 export const nextDeadline = deadlines.find((deadline) => deadline.status === 'todo')
-
-export const studiedThisWeek = studyTime.week.points.reduce((sum, point) => sum + point.hours, 0)
 
 const lessonsLeft = todaysLessons.filter((lesson) => lesson.start > NOW).length
 const deadlinesThisWeek = deadlines.filter(
