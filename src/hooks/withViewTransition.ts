@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 /** Bepaalt in CSS (:root[data-transition]) welke elementen apart animeren. */
 type TransitionKind =
   | 'screen'
+  | 'loaded'
   | 'filter'
   | 'theme'
   | 'agenda-next'

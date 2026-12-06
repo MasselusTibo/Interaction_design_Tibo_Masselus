@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { screens } from '../../data/mockData'
 import { MessagesContext, useMessagesState } from '../../hooks/useMessages'
 import { useHashRoute } from '../../hooks/useHashRoute'
+import { useScreenLoading } from '../../hooks/useScreenLoading'
 import { SettingsContext, useSettingsState } from '../../hooks/useSettings'
 import { useTheme } from '../../hooks/useTheme'
 import { AgendaScreen } from '../../screens/agenda/AgendaScreen'
@@ -12,6 +13,7 @@ import { OverviewScreen } from '../../screens/overview/OverviewScreen'
 import { ResultsScreen } from '../../screens/results/ResultsScreen'
 import { SettingsScreen } from '../../screens/settings/SettingsScreen'
 import type { ScreenId, ThemePreference } from '../../types'
+import { ScreenSkeleton } from '../skeleton/ScreenSkeleton'
 import { AppBar } from './AppBar'
 import { BottomNav, MORE_MENU_ID } from './BottomNav'
 import { PageHeader } from './PageHeader'
@@ -47,6 +49,7 @@ function Screen({ id, item, theme, onThemeChange }: ScreenProps) {
 export function AppShell() {
   const settings = useSettingsState()
   const { screen, item } = useHashRoute(settings.startScreen)
+  const isLoading = useScreenLoading(screen)
   const messages = useMessagesState()
   const [theme, setTheme] = useTheme()
   // Het aantal ongelezen berichten verandert terwijl je de app gebruikt
@@ -87,9 +90,16 @@ export function AppShell() {
           <AppBar />
 
           <main id="main" className="app__main" tabIndex={-1}>
-            <PageHeader meta={meta} titleRef={titleRef} />
-            <div className="app__screen" key={screen}>
-              <Screen id={screen} item={item} theme={theme} onThemeChange={setTheme} />
+            <PageHeader meta={meta} titleRef={titleRef} isLoading={isLoading} />
+            <p className="visually-hidden" role="status">
+              {meta.label} {isLoading ? 'wordt geladen…' : 'is geladen'}
+            </p>
+            <div className="app__screen" key={screen} aria-busy={isLoading}>
+              {isLoading ? (
+                <ScreenSkeleton id={screen} item={item} />
+              ) : (
+                <Screen id={screen} item={item} theme={theme} onThemeChange={setTheme} />
+              )}
             </div>
           </main>
 

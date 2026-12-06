@@ -55,6 +55,15 @@ Extra:
 - **Berichten** (`screens/messages/`): elk bericht heeft een eigen URL. De markering in de lijst glijdt naar het bericht dat je opent. Een antwoord komt omhoog uit het tekstvak en de knop wordt een vinkje. Gelezen/ongelezen en antwoorden worden bewaard (er wordt niets echt verstuurd), en de teller in de navigatie telt mee.
 - **Instellingen** (`screens/settings/`): elke wijziging geldt meteen en wordt bewaard. De schakelaars zijn native checkboxes waarvan de knop uitrekt en verschuift. Thema, compacte weergave, startpagina, weekdoel (grafiek en kerncijfer) en de jaren (Mijn vakken) werken echt door in de app. "Afmelden" wist alles wat bewaard is, handig om opnieuw te beginnen.
 
+## Laden (skeletons)
+
+De mock data is er meteen. Om te tonen hoe de app eruitziet als dat niet zo is, toont elk scherm eerst 2 seconden een skeleton (`LOADING_MS` in `useScreenLoading.ts`).
+
+- Dat gebeurt telkens als je een scherm opent, ook als je terugkomt. Binnen een scherm (filteren, een bericht openen) wordt er niet opnieuw geladen.
+- De skeletons (`components/skeleton/`) gebruiken de layout-classes van het echte scherm, zodat de kaarten al op hun plaats staan.
+- De glans loopt als één golf over alle balken (`background-attachment: fixed`) en staat stil bij `prefers-reduced-motion`.
+- Schermlezers horen "wordt geladen" en "is geladen" via `role="status"`; de balken zelf zijn verborgen.
+
 ## Nieuwe CSS features
 
 1. **Container queries** (`overview.css`, `agenda.css`, `deadlines.css`, `results.css`, `messages.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`), en de resultatentabel wordt een lijst als haar kaart smal is (`@container results-table`).
@@ -67,12 +76,14 @@ Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cas
 - **Wisselen tussen schermen** (`useHashRoute.ts` en `shell.css`): de inhoud faadt en schuift in, de navigatie blijft staan.
 - **Deadlines filteren of sorteren** (`DeadlinesCard.tsx`, `DeadlinesScreen.tsx`) en **vakken filteren of sorteren** (`CoursesScreen.tsx`): elk item heeft een eigen `view-transition-name` (`.filter-item` in `ui.css`).
 - **Bladeren in de agenda** (`AgendaScreen.tsx` en `agenda.css`): de kalender schuift naar links als je vooruit gaat in de tijd, en naar rechts als je teruggaat.
+- **Data geladen** (`useScreenLoading.ts`): de skeleton vloeit over in de echte inhoud.
 - **Een bericht openen** (`useHashRoute.ts` en `messages.css`): het nieuwe bericht schuift in. Op mobiel schuift het in de plaats van de lijst, en terug in de andere richting.
 
 `withViewTransition.ts` start de overgang en slaat ze over bij `prefers-reduced-motion`.
 
 ## Afwijkingen van het design
 
+- De skeletons tijdens het laden zijn niet uitgewerkt in Figma.
 - Deadlines: wat te laat is staat bovenaan, gevolgd door wat eerst moet. In Figma stond de lijst niet op volgorde.
 - De kaart met lessen heet "Lesrooster" in plaats van "Vandaag", omdat ze ook de hele week kan tonen.
 - Weekdoelen: het invoerveld voor een nieuwe taak staat er altijd, in plaats van achter een knop.
