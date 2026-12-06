@@ -210,15 +210,10 @@
       svg {
         inline-size: var(--size-icon-sm);
         block-size: var(--size-icon-sm);
-        transition: translate var(--duration-fast) var(--ease-out);
       }
 
       &:hover {
         text-decoration: underline;
-
-        svg {
-          translate: 0.25rem 0;
-        }
       }
     }
   }

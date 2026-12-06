@@ -1,0 +1,151 @@
+/*
+ * Iconen bewegen één keer bij hover en bij focus met het toetsenbord.
+ * Lucide geeft elk icoon een eigen class (lucide-bell…), dus dit kan zonder React.
+ * Elk icoon kiest enkel zijn keyframes met --icon-motion; de rest staat één keer bovenaan.
+ */
+@layer components {
+  /* Het element rond het icoon: de knop, link, badge, chip… */
+  :is(:hover, :focus-visible, :has(> :focus-visible)) > .lucide,
+  /* Hier zit het icoon een niveau dieper */
+  :is(.sidebar__logo, .app-bar__logo, .bottom-nav__item, .kpi, .course-card):is(:hover, :focus-visible) .lucide {
+    animation: var(--icon-motion, icon-pop) 500ms var(--ease-out);
+  }
+
+  /* Draaien, telkens over een hoek waarna het icoon er weer hetzelfde uitziet */
+  .lucide-clock,
+  .lucide-sun,
+  .lucide-settings,
+  .lucide-plus,
+  .lucide-x {
+    --icon-motion: icon-turn;
+    --turn: 90deg;
+  }
+
+  .lucide-clock {
+    --turn: 360deg;
+  }
+
+  /* 6 tanden: elke 60 graden gelijk */
+  .lucide-settings {
+    --turn: 120deg;
+  }
+
+  /* Slingeren */
+  .lucide-bell {
+    --icon-motion: icon-swing;
+
+    transform-origin: 50% 10%;
+  }
+
+  .lucide-moon,
+  .lucide-search,
+  .lucide-paperclip,
+  .lucide-percent,
+  .lucide-circle-alert {
+    --icon-motion: icon-swing;
+  }
+
+  /* Opspringen */
+  .lucide-house,
+  .lucide-calendar,
+  .lucide-mail,
+  .lucide-map-pin {
+    --icon-motion: icon-hop;
+  }
+
+  /* Openslaan als een boek */
+  .lucide-book-open {
+    --icon-motion: icon-unfold;
+  }
+
+  /* Zichzelf tekenen van links naar rechts */
+  .lucide-chart-line,
+  .lucide-check,
+  .lucide-list-checks,
+  .lucide-file-text,
+  .lucide-menu {
+    --icon-motion: icon-draw;
+  }
+
+  /* Een duwtje in de richting van de pijl */
+  .lucide-chevron-right,
+  .lucide-chevron-left,
+  .lucide-arrow-left,
+  .lucide-chevron-down,
+  .lucide-download {
+    --icon-motion: icon-nudge;
+  }
+
+  .lucide-chevron-right {
+    --nudge: 0.25rem, 0;
+  }
+
+  .lucide-chevron-left,
+  .lucide-arrow-left {
+    --nudge: -0.25rem, 0;
+  }
+
+  .lucide-chevron-down,
+  .lucide-download {
+    --nudge: 0, 0.25rem;
+  }
+}
+
+/*
+ * Met transform en niet met rotate/translate/scale: die zijn al in gebruik
+ * (bv. een pijl die gedraaid blijft als een rij openstaat) en tellen zo gewoon samen.
+ * Waar from of to ontbreekt, gebruikt de browser de gewone stand van het icoon.
+ */
+@keyframes icon-pop {
+  40% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes icon-turn {
+  to {
+    transform: rotate(var(--turn));
+  }
+}
+
+@keyframes icon-swing {
+  20% {
+    transform: rotate(16deg);
+  }
+  45% {
+    transform: rotate(-12deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes icon-hop {
+  40% {
+    transform: translateY(-0.1875rem);
+  }
+  70% {
+    transform: translateY(0.0625rem);
+  }
+}
+
+@keyframes icon-unfold {
+  40% {
+    transform: scaleX(0.7);
+  }
+}
+
+@keyframes icon-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes icon-nudge {
+  40% {
+    transform: translate(var(--nudge));
+  }
+}

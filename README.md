@@ -54,6 +54,7 @@ Extra:
 - **Resultaten** (`screens/results/`): de lijngrafiek (custom SVG) tekent zichzelf van links naar rechts. De tabel wordt op een smalle kaart een lijst, met enkel CSS.
 - **Berichten** (`screens/messages/`): elk bericht heeft een eigen URL. De markering in de lijst glijdt naar het bericht dat je opent. Een antwoord komt omhoog uit het tekstvak en de knop wordt een vinkje. Gelezen/ongelezen en antwoorden worden bewaard (er wordt niets echt verstuurd), en de teller in de navigatie telt mee.
 - **Instellingen** (`screens/settings/`): elke wijziging geldt meteen en wordt bewaard. De schakelaars zijn native checkboxes waarvan de knop uitrekt en verschuift. Thema, compacte weergave, startpagina, weekdoel (grafiek en kerncijfer) en de jaren (Mijn vakken) werken echt door in de app. "Afmelden" wist alles wat bewaard is, handig om opnieuw te beginnen.
+- **Iconen** (`components/ui/icons.css`): elk Lucide-icoon beweegt één keer bij hover of toetsenbordfocus: de bel slingert, de klok draait rond, het vinkje tekent zichzelf, pijlen schuiven in hun richting. Enkel CSS: elk icoon kiest zijn keyframes via een variabele (`--icon-motion`).
 
 ## Laden (skeletons)
 
