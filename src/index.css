@@ -8,24 +8,4 @@
 @import './styles/reset.css';
 @import './styles/tokens.css';
 @import './styles/base.css';
-
-/* Tijdelijk: controle van de setup (verdwijnt met de app-shell) */
-@layer components {
-  .setup-check {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-4);
-  }
-
-  .setup-check__swatches {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .setup-check__swatches li {
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-md);
-    font: var(--text-label-m);
-  }
-}
+@import './components/ui/ui.css';
