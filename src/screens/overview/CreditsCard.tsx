@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react'
 import { Card } from '../../components/ui/Card'
+import { CountUp } from '../../components/ui/CountUp'
 import { credits } from '../../data/mockData'
+import { useReveal } from '../../hooks/useReveal'
 
 const RADIUS = 43
 
@@ -17,10 +19,11 @@ const segments = [
 ]
 
 export function CreditsCard() {
+  const reveal = useReveal('overzicht-donut')
   return (
     <Card title="Studiepunten" link={{ label: 'Resultaten', to: 'resultaten' }} className="overview__credits">
       <div className="donut">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
+        <svg viewBox="0 0 100 100" aria-hidden="true" {...reveal}>
           <circle className="donut__track" cx="50" cy="50" r={RADIUS} />
           {segments.map(({ tone, start, length }) => (
             // pathLength = totaal aantal SP, dus 1 eenheid op de cirkel is 1 studiepunt
@@ -36,14 +39,19 @@ export function CreditsCard() {
           ))}
         </svg>
         <p className="donut__label">
-          <strong>{credits.earned}</strong> van {credits.total} SP
+          <strong>
+            <CountUp id="overzicht-donut">{String(credits.earned)}</CountUp>
+          </strong>{' '}
+          van {credits.total} SP
         </p>
       </div>
       <dl className="value-list">
         {legend.map(({ label, value, tone }) => (
           <div key={label}>
             <dt className={`legend__item legend__item--${tone}`}>{label}</dt>
-            <dd>{value} SP</dd>
+            <dd>
+              <CountUp id={`overzicht-sp-${label}`}>{`${value} SP`}</CountUp>
+            </dd>
           </div>
         ))}
       </dl>

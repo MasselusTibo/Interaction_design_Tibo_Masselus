@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
+import { CountUp } from './CountUp'
 
 export interface Kpi {
   label: string
@@ -9,7 +10,14 @@ export interface Kpi {
   icon: LucideIcon
 }
 
-export function KpiList({ items, className }: { items: Kpi[]; className?: string }) {
+interface KpiListProps {
+  /** Scherm waar de lijst staat */
+  id: string
+  items: Kpi[]
+  className?: string
+}
+
+export function KpiList({ id, items, className }: KpiListProps) {
   return (
     <section className={className} aria-label="Kerncijfers">
       <dl className="kpi-list">
@@ -21,7 +29,9 @@ export function KpiList({ items, className }: { items: Kpi[]; className?: string
               </span>
               {label}
             </dt>
-            <dd className="kpi__value">{value}</dd>
+            <dd className="kpi__value">
+              <CountUp id={`${id}-kpi-${label}`}>{value}</CountUp>
+            </dd>
             <dd className={`kpi__note ${noteTone ? `kpi__note--${noteTone}` : ''}`}>{note}</dd>
           </div>
         ))}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Card } from '../../components/ui/Card'
 import { ChipGroup } from '../../components/ui/ChipGroup'
+import { CountUp } from '../../components/ui/CountUp'
 import { LessonList } from '../../components/ui/LessonList'
 import { firstExam, lessons, NOW, todaysLessons } from '../../data/mockData'
 import { capitalize, daysBetween, formatLongDate, formatTime, isSameDay } from '../../utils/format'
@@ -42,7 +43,10 @@ export function TodayCard() {
 
       <div className="exam">
         <p className="exam__count">
-          <strong>{daysBetween(NOW, firstExam.start)}</strong> dagen
+          <strong>
+            <CountUp id="overzicht-examen">{String(daysBetween(NOW, firstExam.start))}</CountUp>
+          </strong>{' '}
+          dagen
         </p>
         <div>
           <p className="exam__label">Eerste examen</p>

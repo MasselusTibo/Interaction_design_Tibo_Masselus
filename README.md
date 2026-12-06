@@ -54,6 +54,7 @@ Extra:
 - **Resultaten** (`screens/results/`): de lijngrafiek (custom SVG) tekent zichzelf van links naar rechts. De tabel wordt op een smalle kaart een lijst, met enkel CSS.
 - **Berichten** (`screens/messages/`): elk bericht heeft een eigen URL. De markering in de lijst glijdt naar het bericht dat je opent. Een antwoord komt omhoog uit het tekstvak en de knop wordt een vinkje. Gelezen/ongelezen en antwoorden worden bewaard (er wordt niets echt verstuurd), en de teller in de navigatie telt mee.
 - **Instellingen** (`screens/settings/`): elke wijziging geldt meteen en wordt bewaard. De schakelaars zijn native checkboxes waarvan de knop uitrekt en verschuift. Thema, compacte weergave, startpagina, weekdoel (grafiek en kerncijfer) en de jaren (Mijn vakken) werken echt door in de app. "Afmelden" wist alles wat bewaard is, handig om opnieuw te beginnen.
+- **Cijfers en balken in beeld** (`useReveal.ts`, `CountUp.tsx`, `reveal.css`): scores, studiepunten en percentages tellen op vanaf 0, en balken en grafieken lopen vol, pas als ze in beeld komen (`IntersectionObserver`). Dat gebeurt één keer, tot je de pagina herlaadt. Het echte cijfer staat altijd in de HTML, dus schermlezers merken niets van het tellen.
 - **Iconen** (`components/ui/icons.css`): elk Lucide-icoon beweegt één keer bij hover of toetsenbordfocus: de bel slingert, de klok draait rond, het vinkje tekent zichzelf, pijlen schuiven in hun richting. Enkel CSS: elk icoon kiest zijn keyframes via een variabele (`--icon-motion`).
 
 ## Laden (skeletons)
@@ -69,6 +70,7 @@ De mock data is er meteen. Om te tonen hoe de app eruitziet als dat niet zo is, 
 
 1. **Container queries** (`overview.css`, `agenda.css`, `deadlines.css`, `results.css`, `messages.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`), en de resultatentabel wordt een lijst als haar kaart smal is (`@container results-table`).
 2. **`:has()`** (`ui.css`, `shell.css`, `overview.css`, `agenda.css`): chips, taken, de dagkiezer en de thema-schakelaar krijgen hun stijl van de verborgen native radio button of checkbox in de label, zonder extra classes uit React.
+3. **`@property`** (`reveal.css`): `--count` is geregistreerd als geheel getal, zodat de browser de variabele kan animeren. `counter()` toont de waarde, dus het optellen gebeurt zonder JavaScript.
 
 Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cascade layers, `light-dark()`, `@starting-style`, `popover`, anchor positioning (details van een les, markering in Berichten), `field-sizing` (tekstvak dat meegroeit), `:user-invalid` (foutstijl pas na het invullen), scroll snapping (weekweergave op mobiel), `reading-flow`, media query ranges en logical properties.
 

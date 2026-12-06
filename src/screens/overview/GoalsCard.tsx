@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react'
 import { useId } from 'react'
 import { Card } from '../../components/ui/Card'
 import { CheckItem } from '../../components/ui/CheckItem'
+import { CountUp } from '../../components/ui/CountUp'
 import { IconButton } from '../../components/ui/IconButton'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { initialTasks } from '../../data/mockData'
@@ -34,13 +35,14 @@ export function GoalsCard() {
     <Card title="Weekdoelen" className="overview__goals">
       <div className="goals__progress">
         <ProgressBar
+          id="overzicht-weekdoelen"
           value={percentage}
           label="Voortgang weekdoelen"
           valueText={`${summary} taken afgewerkt`}
           tone="success"
         />
         <p aria-live="polite">
-          {summary}
+          <CountUp id="overzicht-weekdoelen">{summary}</CountUp>
           <span className="visually-hidden"> taken afgewerkt</span>
         </p>
       </div>

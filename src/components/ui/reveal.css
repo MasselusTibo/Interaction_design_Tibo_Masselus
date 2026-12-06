@@ -1,0 +1,87 @@
+/*
+ * Cijfers en grafieken die pas bewegen als ze in beeld komen.
+ * useReveal.ts zet data-reveal: waiting → playing → done.
+ */
+
+/* Door het type <integer> kan de browser deze variabele animeren: 0, 1, 2, 3… */
+@property --count {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  /*
+   * Het echte cijfer staat altijd in de HTML (voor schermlezers, en zodat niets verspringt).
+   * Tijdens het tellen is het doorzichtig en staat de teller van ::before er bovenop.
+   */
+  .count-up {
+    --count-duration: 1200ms;
+
+    position: relative;
+    display: inline-block;
+    animation: count-hide var(--count-duration) backwards;
+
+    &::before {
+      /* Het lege deel na de / is de tekst voor schermlezers */
+      content: counter(count) / '';
+      counter-reset: count var(--count);
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      opacity: 0;
+      -webkit-text-fill-color: currentcolor;
+      animation: count-up var(--count-duration) var(--ease-out) backwards;
+    }
+
+    /* Tienden: 142 wordt 14 en 2 */
+    &[data-decimal]::before {
+      content: counter(count) ',' counter(tenth) / '';
+      counter-reset: count round(down, var(--count) / 10, 1) tenth mod(var(--count), 10);
+    }
+  }
+}
+
+@layer utilities {
+  /* Nog niet in beeld: de animatie staat klaar op haar eerste beeld */
+  [data-reveal='waiting'] {
+    &,
+    &::before,
+    & * {
+      animation-play-state: paused;
+    }
+  }
+
+  /* Al gezien: meteen de gewone stand */
+  [data-reveal='done'] {
+    &,
+    &::before,
+    & * {
+      animation: none;
+    }
+  }
+}
+
+@keyframes count-hide {
+  from,
+  to {
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@keyframes count-up {
+  from {
+    --count: 0;
+    opacity: 1;
+  }
+  to {
+    --count: var(--count-to);
+    opacity: 1;
+  }
+}
+
+@keyframes progress-fill {
+  from {
+    inline-size: 0;
+  }
+}

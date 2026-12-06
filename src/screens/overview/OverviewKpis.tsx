@@ -42,5 +42,5 @@ export function OverviewKpis() {
     icon: BookOpen,
   }
 
-  return <KpiList items={[...fixedKpis, studyKpi]} className="overview__kpis" />
+  return <KpiList id="overzicht" items={[...fixedKpis, studyKpi]} className="overview__kpis" />
 }

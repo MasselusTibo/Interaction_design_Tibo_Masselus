@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Card } from '../../components/ui/Card'
 import { ChipGroup } from '../../components/ui/ChipGroup'
 import { getStudyTime } from '../../data/mockData'
+import { useReveal } from '../../hooks/useReveal'
 import { useSettings } from '../../hooks/useSettings'
 import type { StudyPeriod, StudySeries } from '../../types'
 import { formatNumber } from '../../utils/format'
@@ -18,7 +19,13 @@ const BAR_RATIO = 0.55
 
 const percent = (value: number) => `${value}%`
 
-function BarChart({ series }: { series: StudySeries }) {
+interface BarChartProps {
+  series: StudySeries
+  /** Zonder reveal groeien de balken meteen */
+  reveal?: ReturnType<typeof useReveal>
+}
+
+function BarChart({ series, reveal }: BarChartProps) {
   const { points, goal, axisMax, axisStep } = series
   const yFor = (hours: number) => PLOT.bottom - (hours / axisMax) * (PLOT.bottom - PLOT.top)
   const slot = (100 - PLOT.left) / points.length
@@ -31,7 +38,7 @@ function BarChart({ series }: { series: StudySeries }) {
   }))
 
   return (
-    <svg className="bar-chart" aria-hidden="true">
+    <svg className="bar-chart" aria-hidden="true" {...reveal}>
       {ticks.map((tick) => {
         const y = percent(yFor(tick))
         return (
@@ -90,17 +97,25 @@ function BarChart({ series }: { series: StudySeries }) {
 
 export function StudyTimeCard() {
   const [period, setPeriod] = useState<StudyPeriod>('week')
+  const [hasSwitched, setHasSwitched] = useState(false)
+  const reveal = useReveal('overzicht-studietijd')
   const series = getStudyTime(useSettings().weeklyGoal)[period]
+
+  const switchPeriod = (next: StudyPeriod) => {
+    setPeriod(next)
+    setHasSwitched(true)
+  }
 
   return (
     <Card
       title="Studietijd"
       subtitle={series.summary}
       className="overview__study"
-      controls={<ChipGroup legend="Periode van de grafiek" options={PERIODS} value={period} onChange={setPeriod} />}
+      controls={<ChipGroup legend="Periode van de grafiek" options={PERIODS} value={period} onChange={switchPeriod} />}
     >
-      {/* De key maakt de balken opnieuw aan, zodat ze bij elke wissel vanaf de x-as groeien */}
-      <BarChart key={period} series={series} />
+      {/* De eerste keer groeien de balken als ze in beeld komen. Bij een wissel maakt de key ze opnieuw aan
+          en groeien ze altijd. */}
+      <BarChart key={period} series={series} reveal={hasSwitched ? undefined : reveal} />
 
       {/* Grafiek en legende zijn visueel; schermlezers krijgen dezelfde cijfers als tabel */}
       <ul role="list" className="legend" aria-hidden="true">

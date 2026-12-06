@@ -373,6 +373,7 @@
       border-radius: inherit;
       background-color: var(--color-chart-1);
       transition: inline-size var(--duration-slow) var(--ease-out);
+      animation: progress-fill 1200ms var(--ease-out) backwards;
     }
 
     &.progress--success::before {

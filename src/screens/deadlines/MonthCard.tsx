@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Card } from '../../components/ui/Card'
 import { deadlines, nextDeadline, NOW } from '../../data/mockData'
+import { useReveal } from '../../hooks/useReveal'
 import { isoWeek, isSameMonth, monthWeeks, TODAY } from '../../utils/calendar'
 import { deadlineBadge } from '../../utils/deadlines'
 import {
@@ -35,6 +36,7 @@ const CELL_HEIGHT = 2
 const centerOf = (column: number) => `${(column + 0.5) * COLUMN}%`
 
 function Heatmap() {
+  const reveal = useReveal('deadlines-kalender')
   const headings = ['wk', ...weeks[0].days.map(formatWeekdayShort), 'tot.']
 
   return (
@@ -42,6 +44,7 @@ function Heatmap() {
       className="heatmap"
       aria-hidden="true"
       style={{ '--height': `${HEADER + weeks.length * ROW}rem` } as CSSProperties}
+      {...reveal}
     >
       {headings.map((heading, column) => (
         <text key={heading} x={centerOf(column)} y={`${HEADER / 2}rem`}>

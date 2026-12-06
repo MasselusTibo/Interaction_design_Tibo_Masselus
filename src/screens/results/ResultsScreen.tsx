@@ -44,7 +44,7 @@ const kpis: Kpi[] = [
 export function ResultsScreen() {
   return (
     <div className="results">
-      <KpiList items={kpis} />
+      <KpiList id="resultaten" items={kpis} />
       <AverageCard />
       <YearCreditsCard />
       <ResultsTable />

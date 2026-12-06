@@ -1,4 +1,5 @@
 import { Card } from '../../components/ui/Card'
+import { CountUp } from '../../components/ui/CountUp'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { creditsPerYear } from '../../data/mockData'
 
@@ -12,9 +13,12 @@ export function YearCreditsCard() {
           <li key={year}>
             <h3>Jaar {year}</h3>
             <p>
-              {earned} / {total} SP{running > 0 && ` · ${running} lopend`}
+              <CountUp id={`resultaten-jaar-${year}`}>
+                {`${earned} / ${total} SP${running > 0 ? ` · ${running} lopend` : ''}`}
+              </CountUp>
             </p>
             <ProgressBar
+              id={`resultaten-jaar-${year}`}
               value={(earned / total) * 100}
               label={`Studiepunten jaar ${year}`}
               valueText={`${earned} van ${total} studiepunten behaald`}

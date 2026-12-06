@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import { Card } from '../../components/ui/Card'
+import { CountUp } from '../../components/ui/CountUp'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { featuredCourses } from '../../data/mockData'
 import { screenHref } from '../../hooks/useHashRoute'
@@ -23,21 +24,34 @@ export function CoursesCard() {
                     {isResit && ' · herkansing'}
                   </span>
                 </span>
-                <span className="course__score">{score}/20</span>
+                <span className="course__score">
+                  <CountUp id={`overzicht-score-${id}`}>{`${score}/20`}</CountUp>
+                </span>
                 <ChevronRight className="course__chevron" aria-hidden="true" />
               </summary>
               <dl className="value-list course__results">
                 {results.map((result) => (
                   <div key={result.label}>
                     <dt>{result.label}</dt>
-                    <dd>{result.score === null ? 'nog geen punten' : `${result.score}/20`}</dd>
+                    <dd>
+                      <CountUp id={`overzicht-${id}-${result.label}`}>
+                        {result.score === null ? 'nog geen punten' : `${result.score}/20`}
+                      </CountUp>
+                    </dd>
                   </div>
                 ))}
               </dl>
             </details>
             <div className="course__progress">
-              <ProgressBar value={progress} label={`Voortgang ${name}`} valueText={`${progress}% afgewerkt`} />
-              <span aria-hidden="true">{progress}% afgewerkt</span>
+              <ProgressBar
+                id={`overzicht-voortgang-${id}`}
+                value={progress}
+                label={`Voortgang ${name}`}
+                valueText={`${progress}% afgewerkt`}
+              />
+              <span aria-hidden="true">
+                <CountUp id={`overzicht-voortgang-${id}`}>{`${progress}% afgewerkt`}</CountUp>
+              </span>
             </div>
           </li>
         ))}

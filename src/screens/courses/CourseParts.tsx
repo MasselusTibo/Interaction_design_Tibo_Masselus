@@ -1,3 +1,4 @@
+import { CountUp } from '../../components/ui/CountUp'
 import type { Course } from '../../types'
 
 /** Jaar en studiepunten; gebruikt op de kaart en in de dialog. */
@@ -13,7 +14,7 @@ export function CourseTags({ course: { year, isResit, credits } }: { course: Cou
   )
 }
 
-export function CourseScore({ score }: { score: Course['score'] }) {
+export function CourseScore({ id, score }: { id: string; score: Course['score'] }) {
   return (
     <p className="course-score">
       {score === null ? (
@@ -22,7 +23,10 @@ export function CourseScore({ score }: { score: Course['score'] }) {
         </>
       ) : (
         <>
-          <strong>{score}/20</strong> tussentijds
+          <strong>
+            <CountUp id={id}>{`${score}/20`}</CountUp>
+          </strong>{' '}
+          tussentijds
         </>
       )}
     </p>

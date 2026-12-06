@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Card } from '../../components/ui/Card'
 import { averageHistory, PASS_SCORE } from '../../data/mockData'
+import { useReveal } from '../../hooks/useReveal'
 import { formatNumber } from '../../utils/format'
 
 const AXIS = { min: 8, max: 18, step: 2 }
@@ -21,8 +22,9 @@ const points = averageHistory.map((point, index) => ({
 }))
 
 function LineChart() {
+  const reveal = useReveal('resultaten-gemiddelde')
   return (
-    <svg className="line-chart" aria-hidden="true">
+    <svg className="line-chart" aria-hidden="true" {...reveal}>
       {ticks.map((tick) => (
         <g key={tick}>
           <line className="line-chart__grid" x1={`${PLOT.left}%`} x2="100%" y1={yFor(tick)} y2={yFor(tick)} />

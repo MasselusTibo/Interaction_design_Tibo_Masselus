@@ -1,6 +1,7 @@
 import { ChevronRight, FileText, ListChecks, Paperclip, Percent, Users } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { CheckItem } from '../../components/ui/CheckItem'
+import { CountUp } from '../../components/ui/CountUp'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { courses } from '../../data/mockData'
@@ -70,8 +71,15 @@ export function DeadlineItem({ deadline, isStepDone, onToggleStep }: DeadlineIte
             {steps.length > 0 && (
               <div className="deadline-item__progress">
                 <ListChecks aria-hidden="true" />
-                <ProgressBar value={(doneCount / steps.length) * 100} label={`Voortgang ${title}`} valueText={stepsText} />
-                <span aria-hidden="true">{stepsText}</span>
+                <ProgressBar
+                  id={`deadlines-stappen-${id}`}
+                  value={(doneCount / steps.length) * 100}
+                  label={`Voortgang ${title}`}
+                  valueText={stepsText}
+                />
+                <span aria-hidden="true">
+                  <CountUp id={`deadlines-stappen-${id}`}>{stepsText}</CountUp>
+                </span>
               </div>
             )}
           </div>

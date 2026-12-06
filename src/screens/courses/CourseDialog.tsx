@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { CountUp } from '../../components/ui/CountUp'
 import { IconButton } from '../../components/ui/IconButton'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { deadlines, exams, upcomingLessons } from '../../data/mockData'
@@ -52,10 +53,12 @@ export function CourseDialog({ id, course }: { id: string; course: Course }) {
         <p className="course-card__teacher">{teacher}</p>
       </div>
 
-      <CourseScore score={course.score} />
+      <CourseScore id={`${id}-score`} score={course.score} />
       <div className="course-card__progress">
-        <ProgressBar value={progress} label="Voortgang" valueText={`${progress}% afgewerkt`} />
-        <span aria-hidden="true">{progress}% afgewerkt</span>
+        <ProgressBar id={`${id}-voortgang`} value={progress} label="Voortgang" valueText={`${progress}% afgewerkt`} />
+        <span aria-hidden="true">
+          <CountUp id={`${id}-voortgang`}>{`${progress}% afgewerkt`}</CountUp>
+        </span>
       </div>
 
       <section className="course-dialog__section">
@@ -65,7 +68,11 @@ export function CourseDialog({ id, course }: { id: string; course: Course }) {
             {results.map((result) => (
               <div key={result.label}>
                 <dt>{result.label}</dt>
-                <dd>{result.score === null ? 'nog geen punten' : `${result.score}/20`}</dd>
+                <dd>
+                  <CountUp id={`${id}-${result.label}`}>
+                    {result.score === null ? 'nog geen punten' : `${result.score}/20`}
+                  </CountUp>
+                </dd>
               </div>
             ))}
           </dl>

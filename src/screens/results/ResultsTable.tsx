@@ -1,4 +1,5 @@
 import { Card } from '../../components/ui/Card'
+import { CountUp } from '../../components/ui/CountUp'
 import type { BadgeTone } from '../../components/ui/StatusBadge'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { courses, credits, creditsPerYear, firstYearResults, hasPassed, PASS_SCORE } from '../../data/mockData'
@@ -44,6 +45,10 @@ const groups: ResultGroup[] = [
     })),
   },
 ]
+
+function Score({ id, value }: { id: string; value?: number | string | null }) {
+  return value == null ? <Missing /> : <CountUp id={`resultaten-${id}`}>{String(value)}</CountUp>
+}
 
 function Missing() {
   return (
@@ -93,7 +98,7 @@ export function ResultsTable() {
                   className="results-table__first"
                   data-failed={(row.first !== null && row.first < PASS_SCORE) || undefined}
                 >
-                  {row.first ?? <Missing />}
+                  <Score id={`${year}-${row.course}-1e`} value={row.first} />
                   {row.isProvisional && (
                     <>
                       {' '}
@@ -108,7 +113,7 @@ export function ResultsTable() {
                   data-score={typeof row.second === 'number' || undefined}
                   data-empty={row.second === undefined || undefined}
                 >
-                  {row.second ?? <Missing />}
+                  <Score id={`${year}-${row.course}-2e`} value={row.second} />
                 </td>
                 <td role="cell" className="results-table__status">
                   <StatusBadge tone={row.status.tone}>{row.status.text}</StatusBadge>
