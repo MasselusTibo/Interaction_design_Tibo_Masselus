@@ -19,6 +19,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  fieldset {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+
   img,
   picture,
   svg,

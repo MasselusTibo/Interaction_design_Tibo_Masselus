@@ -38,15 +38,9 @@
     }
   }
 
-  /* Enkel de inhoud van het scherm animeert bij een wissel; sidebar en header blijven staan */
+  /* Container: de schermen passen hun layout aan deze breedte aan, niet aan het venster */
   .app__screen {
-    display: grid;
-    gap: var(--space-3);
-    view-transition-name: screen;
-
-    @media (width >= 64rem) {
-      gap: var(--space-4);
-    }
+    container: screen / inline-size;
   }
 }
 
@@ -187,13 +181,14 @@
 
   /* ---------- Page header ---------- */
   .page-header {
+    container: page-header / inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
 
     .page-header__titles {
-      flex: 1 1 20rem;
+      flex: 1 1 18rem;
       min-inline-size: 0;
     }
 
@@ -214,6 +209,10 @@
 
       @media (width >= 64rem) {
         flex: 0 1 20rem;
+
+        @container page-header (width < 60rem) {
+          flex-basis: 15rem;
+        }
       }
     }
 
@@ -233,6 +232,19 @@
     align-items: center;
     gap: var(--space-2);
 
+    /* Te weinig plaats naast het zoekveld: enkel de avatar, de naam blijft voor schermlezers */
+    @container page-header (width < 60rem) {
+      position: relative;
+
+      .profile__text {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
     .profile__name {
       font: var(--text-body-m-strong);
     }
@@ -245,6 +257,7 @@
 
   /* ---------- App bar (mobiel) ---------- */
   .app-bar {
+    container: app-bar / inline-size;
     grid-area: appbar;
     position: sticky;
     inset-block-start: 0;
@@ -260,6 +273,13 @@
       margin-inline-end: auto;
       border-radius: var(--radius-sm);
       text-decoration: none;
+
+      /* Enkel het beeldmerk als de naam niet past; de link heeft een aria-label */
+      @container app-bar (width < 20rem) {
+        .logo__name {
+          display: none;
+        }
+      }
     }
 
     @media (width >= 64rem) {
@@ -279,7 +299,9 @@
 
     > ul {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      /* Met een heel grote lettergrootte scrolt enkel de balk, niet de pagina */
+      grid-template-columns: repeat(5, minmax(min-content, 1fr));
+      overflow-x: auto;
     }
 
     @media (width >= 64rem) {
@@ -303,7 +325,8 @@
     .bottom-nav__pill {
       display: grid;
       place-items: center;
-      inline-size: var(--space-8);
+      inline-size: 100%;
+      max-inline-size: var(--space-8);
       block-size: var(--space-4);
       border-radius: var(--radius-full);
       transition: background-color var(--duration-base) var(--ease-out);
@@ -402,6 +425,22 @@
   }
 
   /* ---------- View transition tussen schermen ---------- */
+  /* withViewTransition() zet data-transition; zo animeert bij een schermwissel enkel de inhoud */
+  :root[data-transition='screen'] .app__screen {
+    view-transition-name: screen;
+  }
+
+  /* De vaste balken apart vastleggen, anders schuift de inhoud er tijdens de overgang overheen */
+  :root[data-transition] {
+    .app-bar {
+      view-transition-name: app-bar;
+    }
+
+    .bottom-nav {
+      view-transition-name: bottom-nav;
+    }
+  }
+
   ::view-transition-old(screen) {
     animation: screen-out var(--duration-fast) var(--ease-out) both;
   }

@@ -24,3 +24,86 @@ export interface ScreenMeta {
   /** Tekst boven de paginatitel (context van het scherm). */
   eyebrow: string
 }
+
+export type StudyYear = 1 | 2
+
+export type DeadlineStatus = 'todo' | 'late' | 'submitted'
+
+export interface Deadline {
+  id: string
+  title: string
+  course: string
+  year: StudyYear
+  /** Lokale datum en tijd, bv. 2026-11-18T23:59 */
+  due: string
+  status: DeadlineStatus
+}
+
+export type LessonType = 'les' | 'labo' | 'online' | 'examen'
+
+export interface Lesson {
+  id: string
+  title: string
+  room: string
+  type: LessonType
+  start: string
+  end: string
+}
+
+export interface Exam {
+  course: string
+  start: string
+}
+
+export type StudyPeriod = 'week' | 'semester'
+
+export interface StudyPoint {
+  label: string
+  hours: number
+  isCurrent?: boolean
+}
+
+export interface StudySeries {
+  points: StudyPoint[]
+  /** Doel per balk, in uren */
+  goal: number
+  goalLabel: string
+  axisMax: number
+  axisStep: number
+  summary: string
+  pastLabel: string
+  currentLabel: string
+  columnLabel: string
+}
+
+export interface CourseResult {
+  label: string
+  /** Score op 20, of null als er nog geen punten zijn */
+  score: number | null
+}
+
+export interface Course {
+  id: string
+  name: string
+  credits: number
+  year: StudyYear
+  isResit?: boolean
+  score: number
+  progress: number
+  results: CourseResult[]
+}
+
+export interface Task {
+  id: string
+  label: string
+  done: boolean
+}
+
+export interface Message {
+  id: string
+  sender: string
+  initials: string
+  subject: string
+  time: string
+  unread: boolean
+}

@@ -33,7 +33,7 @@ export function useTheme() {
     }
   }, [theme])
 
-  const setTheme = (next: ThemePreference) => withViewTransition(() => setThemeState(next))
+  const setTheme = (next: ThemePreference) => withViewTransition(() => setThemeState(next), 'theme')
 
   return [theme, setTheme] as const
 }

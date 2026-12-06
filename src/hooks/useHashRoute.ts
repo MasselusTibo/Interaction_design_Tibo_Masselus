@@ -32,7 +32,7 @@ export function useHashRoute() {
       // Enkel routes (#/...) wisselen van scherm; ankers zoals #main (skip-link) niet.
       if (window.location.hash && !window.location.hash.startsWith('#/')) return
       const next = parseHash(window.location.hash)
-      withViewTransition(() => setScreen(next))
+      withViewTransition(() => setScreen(next), 'screen')
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)

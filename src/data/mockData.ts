@@ -1,6 +1,24 @@
-import type { ScreenId, ScreenMeta, Student } from '../types'
+import type {
+  Course,
+  Deadline,
+  DeadlineStatus,
+  Exam,
+  Lesson,
+  Message,
+  ScreenId,
+  ScreenMeta,
+  Student,
+  StudyPeriod,
+  StudySeries,
+  Task,
+} from '../types'
+import { capitalize, formatLongDate, isSameDay, isSameWeek, pluralize } from '../utils/format'
 
 // Alle mock data van het dashboard zit in dit bestand en wordt via React-componenten gerenderd.
+
+/** Vast "nu", zodat de mock data altijd klopt: maandag 16 november 2026, 09:45. */
+export const NOW = '2026-11-16T09:45'
+export const lessonWeek = 9
 
 export const student: Student = {
   firstName: 'Noor',
@@ -9,27 +27,163 @@ export const student: Student = {
   program: 'MCT jr 2 · + 2 vakken jr 1',
 }
 
-export const today = {
-  label: 'Maandag 16 november',
-  lessonWeek: 9,
-  lessonsLeftToday: 2,
-  deadlinesThisWeek: 3,
+export const deadlines: Deadline[] = [
+  { id: 'lab-6', title: 'Lab 6: data ophalen met fetch()', course: 'Backend Development', year: 1, due: '2026-11-14T23:59', status: 'late' },
+  { id: 'portfolio', title: 'Portfolio: responsive landingpage', course: 'Frontend Development', year: 2, due: '2026-11-18T23:59', status: 'todo' },
+  { id: 'wireframes', title: 'Wireframes student dashboard', course: 'UX Design', year: 2, due: '2026-11-20T12:00', status: 'todo' },
+  { id: 'quiz-5', title: 'Quiz hoofdstuk 5: kleur & schaal', course: 'Data Visualisation', year: 2, due: '2026-11-24T10:00', status: 'todo' },
+  { id: 'er-diagram', title: 'ER-diagram herwerken', course: 'Databases', year: 1, due: '2026-11-27T23:59', status: 'todo' },
+  { id: 'reflectie', title: 'Reflectie stage-oriëntatie', course: 'Professional Skills', year: 2, due: '2026-11-12T23:59', status: 'submitted' },
+  { id: 'lab-5', title: 'Lab 5: formulieren valideren', course: 'Frontend Development', year: 2, due: '2026-11-10T23:59', status: 'submitted' },
+  { id: 'schetsen', title: 'Schetsen dataverhaal', course: 'Data Visualisation', year: 2, due: '2026-11-06T17:00', status: 'submitted' },
+]
+
+export const lessons: Lesson[] = [
+  { id: 'ma-1', title: 'Data Visualisation', room: 'GKG B.2.105', type: 'les', start: '2026-11-16T08:30', end: '2026-11-16T10:30' },
+  { id: 'ma-2', title: 'Frontend Development', room: 'GKG B.3.012', type: 'labo', start: '2026-11-16T10:45', end: '2026-11-16T12:45' },
+  { id: 'ma-3', title: 'Backend Development', room: 'MS Teams · jr 1', type: 'online', start: '2026-11-16T13:45', end: '2026-11-16T15:15' },
+  { id: 'di-1', title: 'UX Design', room: 'GKG B.1.020', type: 'les', start: '2026-11-17T08:30', end: '2026-11-17T10:30' },
+  { id: 'di-2', title: 'Frontend Development', room: 'GKG B.3.012', type: 'labo', start: '2026-11-17T13:45', end: '2026-11-17T16:45' },
+  { id: 'wo-1', title: 'Professional Skills', room: 'GKG A.0.105', type: 'les', start: '2026-11-18T10:45', end: '2026-11-18T12:45' },
+  { id: 'do-1', title: 'Backend Development', room: 'GKG B.2.204 · jr 1', type: 'les', start: '2026-11-19T08:30', end: '2026-11-19T10:30' },
+  { id: 'do-2', title: 'Data Visualisation', room: 'GKG B.3.010', type: 'labo', start: '2026-11-19T10:45', end: '2026-11-19T12:45' },
+  { id: 'do-3', title: 'Tussentijdse test UX', room: 'GKG B.0.001', type: 'examen', start: '2026-11-19T14:00', end: '2026-11-19T15:00' },
+  { id: 'vr-1', title: 'Creative Lab', room: 'Makerspace', type: 'labo', start: '2026-11-20T09:00', end: '2026-11-20T12:00' },
+]
+
+export const firstExam: Exam = { course: 'Data Visualisation', start: '2027-01-08T09:00' }
+
+export const weeklyStudyGoal = 15
+
+export const studyTime: Record<StudyPeriod, StudySeries> = {
+  week: {
+    points: [
+      { label: 'di 10', hours: 2 },
+      { label: 'wo 11', hours: 3.5 },
+      { label: 'do 12', hours: 1.5 },
+      { label: 'vr 13', hours: 0 },
+      { label: 'za 14', hours: 1 },
+      { label: 'zo 15', hours: 2 },
+      { label: 'ma 16', hours: 1, isCurrent: true },
+    ],
+    goal: 2,
+    goalLabel: 'Dagdoel 2u',
+    axisMax: 4,
+    axisStep: 1,
+    summary: '11u gestudeerd · weekdoel 15u (gemiddeld 2u per dag)',
+    pastLabel: 'Afgelopen dagen',
+    currentLabel: 'Vandaag',
+    columnLabel: 'Dag',
+  },
+  semester: {
+    points: [9, 12, 14, 10, 13, 15, 8, 12, 11].map((hours, index) => ({
+      label: `wk ${index + 1}`,
+      hours,
+      isCurrent: index === 8,
+    })),
+    goal: weeklyStudyGoal,
+    goalLabel: 'Weekdoel 15u',
+    axisMax: 16,
+    axisStep: 4,
+    summary: '104u gestudeerd in 9 weken · gemiddeld 11,6u per week',
+    pastLabel: 'Afgelopen weken',
+    currentLabel: 'Deze week',
+    columnLabel: 'Lesweek',
+  },
 }
 
-export const unreadMessages = 3
+export const credits = { total: 180, earned: 50, enrolled: 44 }
+
+export const average = { score: 14.2, change: 0.6 }
+
+export const courses: Course[] = [
+  {
+    id: 'frontend',
+    name: 'Frontend Development',
+    credits: 6,
+    year: 2,
+    score: 15,
+    progress: 70,
+    results: [
+      { label: 'Opdracht 1 · Layout', score: 16 },
+      { label: 'Opdracht 2 · Components', score: 14 },
+      { label: 'Examen (januari)', score: null },
+    ],
+  },
+  {
+    id: 'datavis',
+    name: 'Data Visualisation',
+    credits: 4,
+    year: 2,
+    score: 13,
+    progress: 55,
+    results: [
+      { label: 'Schetsen dataverhaal', score: 13 },
+      { label: 'Quiz hoofdstuk 5', score: null },
+      { label: 'Examen (januari)', score: null },
+    ],
+  },
+  {
+    id: 'backend',
+    name: 'Backend Development',
+    credits: 6,
+    year: 1,
+    isResit: true,
+    score: 9,
+    progress: 40,
+    results: [
+      { label: 'Eerste zit', score: 8 },
+      { label: 'Lab 1 tot 5', score: 10 },
+      { label: 'Herkansing (januari)', score: null },
+    ],
+  },
+]
+
+export const initialTasks: Task[] = [
+  { id: 'samenvatten', label: 'Hoofdstuk 4 samenvatten', done: true },
+  { id: 'wireframes', label: 'Wireframes uitwerken in Figma', done: false },
+  { id: 'lab-6', label: 'Lab 6 opnieuw indienen', done: false },
+  { id: 'pomodoro', label: '2 pomodoro’s Backend', done: true },
+  { id: 'quiz', label: 'Quiz 5 voorbereiden', done: false },
+]
+
+export const messages: Message[] = [
+  { id: 'feedback', sender: 'Leen Maes · UX Design', initials: 'LM', subject: 'Feedback op je wireframes staat online', time: '09:12', unread: true },
+  { id: 'examenrooster', sender: 'Administratie', initials: 'AD', subject: 'Examenrooster januari is gepubliceerd', time: 'gisteren', unread: true },
+  { id: 'labo', sender: 'Dhr. Vandenberghe', initials: 'JV', subject: 'Labo dinsdag verplaatst naar B.3.010', time: 'gisteren', unread: true },
+  { id: 'bib', sender: 'Campus Kortrijk', initials: 'CK', subject: 'Bib open tot 22u tijdens de blok', time: 'vr', unread: false },
+]
+
+/* ---------- Afgeleide waarden: berekend, zodat koppen en lijsten altijd overeenkomen ---------- */
+
+export const countDeadlines = (status: DeadlineStatus) =>
+  deadlines.filter((deadline) => deadline.status === status).length
+
+export const todaysLessons = lessons.filter((lesson) => isSameDay(NOW, lesson.start))
+
+export const nextDeadline = deadlines.find((deadline) => deadline.status === 'todo')
+
+export const studiedThisWeek = studyTime.week.points.reduce((sum, point) => sum + point.hours, 0)
+
+export const unreadMessages = messages.filter((message) => message.unread).length
+
+const lessonsLeft = todaysLessons.filter((lesson) => lesson.start > NOW).length
+const deadlinesThisWeek = deadlines.filter(
+  (deadline) => deadline.status === 'todo' && isSameWeek(NOW, deadline.due),
+).length
 
 export const screens: Record<ScreenId, ScreenMeta> = {
   overzicht: {
     id: 'overzicht',
     label: 'Overzicht',
-    title: today.label,
-    eyebrow: `Lesweek ${today.lessonWeek} · nog ${today.lessonsLeftToday} lessen vandaag · ${today.deadlinesThisWeek} deadlines deze week`,
+    title: capitalize(formatLongDate(NOW)),
+    eyebrow: `Lesweek ${lessonWeek} · nog ${pluralize(lessonsLeft, 'les', 'lessen')} vandaag · ${pluralize(deadlinesThisWeek, 'deadline', 'deadlines')} deze week`,
   },
   agenda: {
     id: 'agenda',
     label: 'Agenda',
     title: 'Agenda',
-    eyebrow: `Lesweek ${today.lessonWeek} · 16 tot 22 november`,
+    eyebrow: `Lesweek ${lessonWeek} · 16 tot 22 november`,
   },
   vakken: {
     id: 'vakken',
@@ -41,13 +195,13 @@ export const screens: Record<ScreenId, ScreenMeta> = {
     id: 'deadlines',
     label: 'Deadlines',
     title: 'Deadlines',
-    eyebrow: '4 te doen · 1 te laat · 3 ingediend',
+    eyebrow: `${countDeadlines('todo')} te doen · ${countDeadlines('late')} te laat · ${countDeadlines('submitted')} ingediend`,
   },
   resultaten: {
     id: 'resultaten',
     label: 'Resultaten',
     title: 'Resultaten',
-    eyebrow: '50 van 180 SP behaald · gemiddelde 14,2',
+    eyebrow: `${credits.earned} van ${credits.total} SP behaald · gemiddelde 14,2`,
   },
   berichten: {
     id: 'berichten',
