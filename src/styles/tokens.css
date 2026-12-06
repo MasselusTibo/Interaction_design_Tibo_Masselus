@@ -1,0 +1,201 @@
+/*
+ * Design tokens — 1-op-1 overgenomen uit de Figma local variables.
+ *
+ * Laag 1: base tokens   (--base-*)   het ruwe palet, nooit rechtstreeks in componenten gebruiken.
+ * Laag 2: design tokens (--color-*)  semantisch: waar dient een kleur voor. Elke design token
+ *                                    verwijst naar een base token, met een light- en dark-waarde.
+ *
+ * Light/dark: `color-scheme: light dark` laat de browser de instelling van het besturingssysteem
+ * volgen; light-dark() kiest per token de juiste base token. Met [data-theme] op <html> kan de
+ * gebruiker dit in de app overschrijven (Licht / Donker / Systeem).
+ *
+ * Maten staan in rem (1rem = 16px) zodat de lettergrootte van de gebruiker gerespecteerd wordt.
+ * Alles valt op een 8px-grid (0.5rem).
+ */
+
+@layer tokens {
+  :root {
+    /* ---------- 1. BASE TOKENS ---------- */
+
+    /* Neutral: grijswaarden met een vleugje teal */
+    --base-neutral-0: #ffffff;
+    --base-neutral-50: #f3f6f6;
+    --base-neutral-100: #e7ecec;
+    --base-neutral-200: #d5dddd;
+    --base-neutral-300: #bac5c5;
+    --base-neutral-400: #8e9c9c;
+    --base-neutral-500: #586868;
+    --base-neutral-600: #465454;
+    --base-neutral-700: #333f3f;
+    --base-neutral-800: #243030;
+    --base-neutral-850: #192222;
+    --base-neutral-900: #121818;
+    --base-neutral-950: #0a0f0f;
+
+    /* Teal: hoofdkleur */
+    --base-teal-50: #e6f7f5;
+    --base-teal-100: #c2ede8;
+    --base-teal-200: #8fddd4;
+    --base-teal-300: #5cc9bd;
+    --base-teal-400: #2fb3a5;
+    --base-teal-500: #15978a;
+    --base-teal-600: #0e7c72;
+    --base-teal-700: #0b6159;
+    --base-teal-800: #094b45;
+    --base-teal-900: #06302c;
+
+    /* Systeemkleuren */
+    --base-green-50: #e9f8ef;
+    --base-green-100: #cdefdb;
+    --base-green-400: #4cc27f;
+    --base-green-600: #1f8a4c;
+    --base-green-700: #176b3b;
+    --base-green-900: #0c3a20;
+
+    --base-red-50: #fdecec;
+    --base-red-100: #fad3d3;
+    --base-red-400: #f2777a;
+    --base-red-600: #c9302c;
+    --base-red-700: #a02622;
+    --base-red-900: #521210;
+
+    --base-amber-50: #fff5e0;
+    --base-amber-100: #ffe8b3;
+    --base-amber-400: #f5b544;
+    --base-amber-600: #a86400;
+    --base-amber-700: #84500a;
+    --base-amber-900: #452a05;
+
+    --base-blue-50: #e8f1ff;
+    --base-blue-100: #cce0ff;
+    --base-blue-400: #5b9bf5;
+    --base-blue-600: #1f64d1;
+    --base-blue-700: #184fa6;
+    --base-blue-900: #0c2754;
+
+    /* ---------- 2. DESIGN TOKENS (kleur) ---------- */
+    color-scheme: light dark;
+
+    /* Achtergronden */
+    --color-bg-canvas: light-dark(var(--base-neutral-100), var(--base-neutral-950));
+    --color-bg-surface: light-dark(var(--base-neutral-0), var(--base-neutral-850));
+    --color-bg-surface-raised: light-dark(var(--base-neutral-0), var(--base-neutral-800));
+    --color-bg-subtle: light-dark(var(--base-neutral-100), var(--base-neutral-800));
+    --color-bg-hover: light-dark(var(--base-neutral-100), var(--base-neutral-800));
+    --color-bg-brand: light-dark(var(--base-teal-600), var(--base-teal-300));
+    --color-bg-brand-hover: light-dark(var(--base-teal-700), var(--base-teal-200));
+    --color-bg-brand-subtle: light-dark(var(--base-teal-50), var(--base-teal-900));
+    --color-bg-success-subtle: light-dark(var(--base-green-50), var(--base-green-900));
+    --color-bg-warning-subtle: light-dark(var(--base-amber-50), var(--base-amber-900));
+    --color-bg-danger-subtle: light-dark(var(--base-red-50), var(--base-red-900));
+    --color-bg-info-subtle: light-dark(var(--base-blue-50), var(--base-blue-900));
+    --color-bg-inverse: light-dark(var(--base-neutral-900), var(--base-neutral-50));
+
+    /* Tekst */
+    --color-text-primary: light-dark(var(--base-neutral-900), var(--base-neutral-50));
+    --color-text-secondary: light-dark(var(--base-neutral-600), var(--base-neutral-300));
+    --color-text-tertiary: light-dark(var(--base-neutral-500), var(--base-neutral-400));
+    --color-text-on-brand: light-dark(var(--base-neutral-0), var(--base-neutral-950));
+    --color-text-brand: light-dark(var(--base-teal-600), var(--base-teal-300));
+    --color-text-success: light-dark(var(--base-green-700), var(--base-green-400));
+    --color-text-warning: light-dark(var(--base-amber-700), var(--base-amber-400));
+    --color-text-danger: light-dark(var(--base-red-700), var(--base-red-400));
+    --color-text-info: light-dark(var(--base-blue-700), var(--base-blue-400));
+    --color-text-inverse: light-dark(var(--base-neutral-0), var(--base-neutral-950));
+
+    /* Randen */
+    --color-border-default: light-dark(var(--base-neutral-200), var(--base-neutral-700));
+    --color-border-strong: light-dark(var(--base-neutral-500), var(--base-neutral-400));
+    --color-border-brand: light-dark(var(--base-teal-600), var(--base-teal-300));
+    --color-border-focus: light-dark(var(--base-teal-600), var(--base-teal-300));
+
+    /* Grafieken */
+    --color-chart-1: light-dark(var(--base-teal-500), var(--base-teal-400));
+    --color-chart-2: light-dark(var(--base-blue-600), var(--base-blue-400));
+    --color-chart-3: light-dark(var(--base-green-600), var(--base-green-400));
+    --color-chart-4: light-dark(var(--base-amber-600), var(--base-amber-400));
+    --color-chart-track: light-dark(var(--base-neutral-100), var(--base-neutral-800));
+    --color-chart-grid: light-dark(var(--base-neutral-200), var(--base-neutral-800));
+
+    /* ---------- DIMENSIES (8px-grid, in rem) ---------- */
+    --space-0: 0;
+    --space-1: 0.5rem; /*  8px */
+    --space-2: 1rem; /* 16px */
+    --space-3: 1.5rem; /* 24px */
+    --space-4: 2rem; /* 32px */
+    --space-5: 2.5rem; /* 40px */
+    --space-6: 3rem; /* 48px */
+    --space-8: 4rem; /* 64px */
+
+    --radius-none: 0;
+    --radius-xs: 0.25rem; /*  4px */
+    --radius-sm: 0.5rem; /*  8px */
+    --radius-md: 1rem; /* 16px */
+    --radius-lg: 1rem; /* 16px */
+    --radius-xl: 1.5rem; /* 24px */
+    --radius-full: 999px;
+
+    --border-width-default: 1px;
+    --border-width-focus: 2px;
+
+    --size-icon-sm: 1rem; /* 16px */
+    --size-icon-md: 1.5rem; /* 24px */
+    --size-touch-target: 3rem; /* 48px */
+
+    /* ---------- TYPOGRAFIE ---------- */
+    --font-family-base: 'Instrument Sans', system-ui, sans-serif;
+
+    /* Typeschaal: ratio 1.25 vanaf 16px, afgerond */
+    --font-size-xs: 0.75rem; /* 12px */
+    --font-size-sm: 0.875rem; /* 14px */
+    --font-size-md: 1rem; /* 16px */
+    --font-size-lg: 1.25rem; /* 20px */
+    --font-size-xl: 1.5rem; /* 24px */
+    --font-size-2xl: 2rem; /* 32px */
+    --font-size-3xl: 2.5rem; /* 40px */
+
+    /* Line-heights: veelvouden van 8px */
+    --line-height-xs: 1.5rem; /* 24px */
+    --line-height-sm: 1.5rem; /* 24px */
+    --line-height-md: 1.5rem; /* 24px */
+    --line-height-lg: 1.5rem; /* 24px */
+    --line-height-xl: 2rem; /* 32px */
+    --line-height-2xl: 2.5rem; /* 40px */
+    --line-height-3xl: 3rem; /* 48px */
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Text styles (zelfde namen als de Figma local text styles) */
+    --text-display-l: var(--font-weight-bold) var(--font-size-3xl) / var(--line-height-3xl) var(--font-family-base);
+    --text-heading-h1: var(--font-weight-bold) var(--font-size-2xl) / var(--line-height-2xl) var(--font-family-base);
+    --text-heading-h2: var(--font-weight-semibold) var(--font-size-xl) / var(--line-height-xl) var(--font-family-base);
+    --text-heading-h3: var(--font-weight-semibold) var(--font-size-lg) / var(--line-height-lg) var(--font-family-base);
+    --text-body-l: var(--font-weight-regular) var(--font-size-md) / var(--line-height-md) var(--font-family-base);
+    --text-body-m: var(--font-weight-regular) var(--font-size-sm) / var(--line-height-sm) var(--font-family-base);
+    --text-body-m-strong: var(--font-weight-semibold) var(--font-size-sm) / var(--line-height-sm) var(--font-family-base);
+    --text-label-m: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-sm) var(--font-family-base);
+    --text-label-s: var(--font-weight-semibold) var(--font-size-xs) / var(--line-height-xs) var(--font-family-base);
+    --text-caption: var(--font-weight-regular) var(--font-size-xs) / var(--line-height-xs) var(--font-family-base);
+    --text-numeric-xl: var(--font-weight-bold) var(--font-size-2xl) / var(--line-height-2xl) var(--font-family-base);
+    --text-numeric-l: var(--font-weight-bold) var(--font-size-xl) / var(--line-height-xl) var(--font-family-base);
+
+    --letter-spacing-tight: -0.03125rem; /* -0.5px voor grote koppen */
+
+    /* ---------- BEWEGING ---------- */
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --duration-slow: 400ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Thema-keuze in de app overschrijft de OS-instelling */
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+}
