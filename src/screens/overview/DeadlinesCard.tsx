@@ -36,7 +36,7 @@ function DeadlineRow({ deadline }: { deadline: Deadline }) {
   const { id, title, course, year, due } = deadline
   const badge = getBadge(deadline)
   return (
-    <li className="deadline" style={{ '--transition-name': `deadline-${id}` } as CSSProperties}>
+    <li className="deadline filter-item" style={{ '--transition-name': `deadline-${id}` } as CSSProperties}>
       <a className="deadline__link" href={screenHref('deadlines')}>
         <time className="date-block" dateTime={due}>
           <span className="date-block__day">{formatDayNumber(due)}</span>{' '}

@@ -92,8 +92,13 @@ export interface Course {
   name: string
   credits: number
   year: StudyYear
+  semester: 1 | 2
+  teacher: string
   isResit?: boolean
-  score: number
+  /** Vak zonder lessen: vast moment voor zelfstudie */
+  selfStudy?: string
+  /** Tussentijdse score op 20, of null als er nog geen punten zijn */
+  score: number | null
   progress: number
   results: CourseResult[]
 }

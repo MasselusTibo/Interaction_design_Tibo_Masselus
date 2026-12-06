@@ -328,6 +328,16 @@
     text-transform: uppercase;
   }
 
+  .badge--brand {
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-text-brand);
+  }
+
+  .badge--neutral {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-secondary);
+  }
+
   .badge--info,
   .tag--les {
     background-color: var(--color-bg-info-subtle);
@@ -560,5 +570,145 @@
     &:active {
       background-color: var(--color-bg-subtle);
     }
+  }
+
+  /* ---------- Select ---------- */
+  .select {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text-secondary);
+    font: var(--text-label-m);
+
+    .select__field {
+      position: relative;
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    .select__icon {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--space-2);
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      margin-block: auto;
+      color: var(--color-text-primary);
+      pointer-events: none;
+      transition: rotate var(--duration-base) var(--ease-out);
+    }
+
+    select {
+      appearance: none;
+      inline-size: 100%;
+      min-block-size: var(--size-touch-target);
+      align-items: center;
+      padding: 0 var(--space-6) 0 var(--space-2);
+      border: var(--border-width-default) solid var(--color-border-strong);
+      border-radius: var(--radius-full);
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+    }
+
+    option {
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-primary);
+    }
+
+    /* Customizable select: de native keuzelijst in onze stijl. Andere browsers tonen hun eigen lijst. */
+    @supports (appearance: base-select) {
+      select,
+      select::picker(select) {
+        appearance: base-select;
+      }
+
+      select::picker-icon {
+        display: none;
+      }
+
+      &:has(select:open) .select__icon {
+        rotate: 180deg;
+      }
+
+      select::picker(select) {
+        margin-block: var(--space-1);
+        padding: var(--space-1);
+        border: var(--border-width-default) solid var(--color-border-strong);
+        border-radius: var(--radius-lg);
+        background-color: var(--color-bg-surface-raised);
+        opacity: 0;
+        translate: 0 calc(var(--space-1) * -1);
+        transition:
+          opacity var(--duration-base) var(--ease-out),
+          translate var(--duration-base) var(--ease-out),
+          display var(--duration-base) allow-discrete,
+          overlay var(--duration-base) allow-discrete;
+      }
+
+      select:open::picker(select) {
+        opacity: 1;
+        translate: 0 0;
+
+        @starting-style {
+          opacity: 0;
+          translate: 0 calc(var(--space-1) * -1);
+        }
+      }
+
+      option {
+        min-block-size: var(--space-5);
+        padding-inline: var(--space-1);
+        border-radius: var(--radius-sm);
+        background-color: transparent;
+
+        &:is(:hover, :focus-visible) {
+          background-color: var(--color-bg-hover);
+        }
+
+        &:checked {
+          color: var(--color-text-brand);
+          font: var(--text-body-m-strong);
+        }
+      }
+    }
+  }
+
+  /* Filteren: elk item is een eigen view transition, dus blijvende items schuiven naar hun plek */
+  :root[data-transition='filter'] .filter-item {
+    view-transition-name: var(--transition-name);
+    view-transition-class: filter-item;
+  }
+
+  ::view-transition-group(.filter-item) {
+    animation-duration: var(--duration-slow);
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-old(.filter-item):only-child {
+    animation: filter-out var(--duration-fast) var(--ease-out) both;
+  }
+
+  ::view-transition-new(.filter-item):only-child {
+    animation: filter-in var(--duration-slow) var(--ease-out) both;
+  }
+}
+
+@keyframes filter-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes filter-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
   }
 }

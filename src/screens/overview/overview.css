@@ -210,25 +210,6 @@
     }
   }
 
-  /* Filteren: elke rij is een eigen view transition, dus blijvende rijen schuiven naar hun plek */
-  :root[data-transition='filter'] .deadline {
-    view-transition-name: var(--transition-name);
-    view-transition-class: deadline;
-  }
-
-  ::view-transition-group(.deadline) {
-    animation-duration: var(--duration-slow);
-    animation-timing-function: var(--ease-out);
-  }
-
-  ::view-transition-old(.deadline):only-child {
-    animation: deadline-out var(--duration-fast) var(--ease-out) both;
-  }
-
-  ::view-transition-new(.deadline):only-child {
-    animation: deadline-in var(--duration-slow) var(--ease-out) both;
-  }
-
   /* ---------- Lesrooster ---------- */
   .lesson-view {
     display: grid;
@@ -680,19 +661,5 @@
 @keyframes donut-draw {
   from {
     stroke-dasharray: 0 var(--total);
-  }
-}
-
-@keyframes deadline-in {
-  from {
-    opacity: 0;
-    scale: 0.96;
-  }
-}
-
-@keyframes deadline-out {
-  to {
-    opacity: 0;
-    scale: 0.96;
   }
 }

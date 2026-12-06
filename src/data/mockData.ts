@@ -130,6 +130,8 @@ export const courses: Course[] = [
     name: 'Frontend Development',
     credits: 6,
     year: 2,
+    semester: 1,
+    teacher: 'Dhr. Vandenberghe',
     score: 15,
     progress: 70,
     results: [
@@ -143,6 +145,8 @@ export const courses: Course[] = [
     name: 'Data Visualisation',
     credits: 4,
     year: 2,
+    semester: 1,
+    teacher: 'Mevr. Claeys',
     score: 13,
     progress: 55,
     results: [
@@ -152,10 +156,55 @@ export const courses: Course[] = [
     ],
   },
   {
+    id: 'ux',
+    name: 'UX Design',
+    credits: 6,
+    year: 2,
+    semester: 1,
+    teacher: 'Mevr. Maes',
+    score: 14,
+    progress: 60,
+    results: [
+      { label: 'Gebruikersonderzoek', score: 14 },
+      { label: 'Tussentijdse test', score: null },
+      { label: 'Examen (januari)', score: null },
+    ],
+  },
+  {
+    id: 'skills',
+    name: 'Professional Skills',
+    credits: 3,
+    year: 2,
+    semester: 1,
+    teacher: 'Dhr. Desmet',
+    score: 16,
+    progress: 80,
+    results: [
+      { label: 'Presentatie', score: 16 },
+      { label: 'Reflectie stage-oriëntatie', score: null },
+    ],
+  },
+  {
+    id: 'creative',
+    name: 'Creative Lab',
+    credits: 6,
+    year: 2,
+    semester: 1,
+    teacher: 'Mevr. Verhaeghe',
+    score: null,
+    progress: 45,
+    results: [
+      { label: 'Prototype', score: null },
+      { label: 'Eindpresentatie (december)', score: null },
+    ],
+  },
+  {
     id: 'backend',
     name: 'Backend Development',
     credits: 6,
     year: 1,
+    semester: 1,
+    teacher: 'Dhr. Lambrecht',
     isResit: true,
     score: 9,
     progress: 40,
@@ -164,6 +213,45 @@ export const courses: Course[] = [
       { label: 'Lab 1 tot 5', score: 10 },
       { label: 'Herkansing (januari)', score: null },
     ],
+  },
+  {
+    id: 'databases',
+    name: 'Databases',
+    credits: 4,
+    year: 1,
+    semester: 1,
+    teacher: 'Mevr. Goossens',
+    isResit: true,
+    selfStudy: '2026-11-18T16:00',
+    score: 11,
+    progress: 50,
+    results: [
+      { label: 'Eerste zit', score: 9 },
+      { label: 'SQL-oefeningen', score: 13 },
+      { label: 'Herkansing (januari)', score: null },
+    ],
+  },
+  {
+    id: 'mobile',
+    name: 'Mobile Development',
+    credits: 6,
+    year: 2,
+    semester: 2,
+    teacher: 'Dhr. Wouters',
+    score: null,
+    progress: 0,
+    results: [],
+  },
+  {
+    id: 'motion',
+    name: 'Motion Design',
+    credits: 3,
+    year: 2,
+    semester: 2,
+    teacher: 'Mevr. Hermans',
+    score: null,
+    progress: 0,
+    results: [],
   },
 ]
 
@@ -188,6 +276,13 @@ export const countDeadlines = (status: DeadlineStatus) =>
   deadlines.filter((deadline) => deadline.status === status).length
 
 export const todaysLessons = lessons.filter((lesson) => isSameDay(NOW, lesson.start))
+
+/** De drie vakken op het Overzicht */
+export const featuredCourses = courses.filter((course) => ['frontend', 'datavis', 'backend'].includes(course.id))
+
+/** Lessen van een vak die nog moeten beginnen, de eerstvolgende eerst */
+export const upcomingLessons = (course: Course) =>
+  calendarLessons.filter((lesson) => lesson.title === course.name && lesson.type !== 'examen' && lesson.start > NOW)
 
 export const nextDeadline = deadlines.find((deadline) => deadline.status === 'todo')
 
@@ -217,7 +312,7 @@ export const screens: Record<ScreenId, ScreenMeta> = {
     id: 'vakken',
     label: 'Vakken',
     title: 'Vakken',
-    eyebrow: '9 vakken · 44 SP dit academiejaar · 2 uit jaar 1',
+    eyebrow: `${courses.length} vakken · ${credits.enrolled} SP dit academiejaar · ${courses.filter((course) => course.year === 1).length} uit jaar 1`,
   },
   deadlines: {
     id: 'deadlines',

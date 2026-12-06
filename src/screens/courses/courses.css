@@ -1,0 +1,250 @@
+@layer layout {
+  .courses {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+
+    @container screen (width >= 44rem) {
+      gap: var(--space-4);
+    }
+  }
+
+  .courses__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-2);
+
+    .select {
+      flex: 1 1 100%;
+
+      @container screen (width >= 44rem) {
+        flex: 0 0 18rem;
+      }
+    }
+  }
+
+  /* Zoveel kolommen als er passen: 3 op desktop, 1 op mobiel, zonder breakpoints */
+  .courses__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-2);
+
+    @container screen (width >= 44rem) {
+      gap: var(--space-4);
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Kaart ---------- */
+  .course-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-bg-surface);
+  }
+
+  .course-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .course-card__teacher {
+    color: var(--color-text-secondary);
+  }
+
+  .course-card__next {
+    display: flex;
+    gap: var(--space-1);
+    color: var(--color-text-secondary);
+    font: var(--text-caption);
+
+    svg {
+      flex-shrink: 0;
+      inline-size: var(--size-icon-sm);
+      block-size: 1lh;
+    }
+  }
+
+  .course-card__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-secondary);
+    font: var(--text-label-s);
+  }
+
+  .course-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-1);
+  }
+
+  .course-score {
+    color: var(--color-text-secondary);
+    font: var(--text-caption);
+
+    strong {
+      margin-inline-end: calc(var(--space-1) / 2);
+      color: var(--color-text-primary);
+      font: var(--text-numeric-l);
+    }
+  }
+
+  .course-card__open {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-brand);
+    font: var(--text-body-m-strong);
+
+    svg {
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      transition: translate var(--duration-fast) var(--ease-out);
+    }
+
+    /* Het klikvlak is de hele kaart, voor schermlezers en toetsenbord blijft het één knop */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+    }
+
+    &:hover {
+      text-decoration: underline;
+
+      svg {
+        translate: 0.25rem 0;
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: var(--border-width-focus) solid var(--color-border-focus);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  /* ---------- Details: native <dialog>, schuift in van rechts (desktop) of van onder (mobiel) ---------- */
+  .course-dialog {
+    --closed: 0 100%;
+
+    position: fixed;
+    inset: auto 0 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: fit-content;
+    max-block-size: 90dvh;
+    margin: 0;
+    padding: var(--space-3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+
+    translate: var(--closed);
+    transition:
+      translate var(--duration-slow) var(--ease-out),
+      display var(--duration-slow) allow-discrete,
+      overlay var(--duration-slow) allow-discrete;
+
+    @media (width >= 48rem) {
+      --closed: 100% 0;
+
+      inset: 0 0 0 auto;
+      inline-size: 28rem;
+      block-size: 100dvh;
+      max-block-size: none;
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    }
+
+    &[open] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: var(--space-2);
+      translate: 0 0;
+
+      @starting-style {
+        translate: var(--closed);
+      }
+    }
+
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0);
+      transition:
+        background-color var(--duration-slow) var(--ease-out),
+        display var(--duration-slow) allow-discrete,
+        overlay var(--duration-slow) allow-discrete;
+    }
+
+    &[open]::backdrop {
+      background-color: rgb(0 0 0 / 0.5);
+
+      @starting-style {
+        background-color: rgb(0 0 0 / 0);
+      }
+    }
+
+    h2 {
+      font: var(--text-heading-h2);
+    }
+
+    .course-dialog__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .course-dialog__section {
+      display: grid;
+      gap: var(--space-1);
+      padding-block-start: var(--space-2);
+      border-block-start: var(--border-width-default) solid var(--color-border-default);
+
+      h3 {
+        font: var(--text-heading-h3);
+      }
+    }
+
+    .course-dialog__empty {
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .planning {
+    display: grid;
+    gap: var(--space-1);
+
+    li {
+      display: grid;
+      padding-inline-start: var(--space-2);
+      border-inline-start: 3px solid var(--color-border-default);
+      font: var(--text-body-m-strong);
+    }
+
+    time {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+  }
+}

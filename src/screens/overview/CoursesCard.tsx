@@ -1,14 +1,14 @@
 import { ChevronRight } from 'lucide-react'
 import { Card } from '../../components/ui/Card'
 import { ProgressBar } from '../../components/ui/ProgressBar'
-import { courses } from '../../data/mockData'
+import { featuredCourses } from '../../data/mockData'
 
 /** Native <details>: openklappen, toetsenbord en de open/dicht-status werken zonder JavaScript. */
 export function CoursesCard() {
   return (
     <Card title="Mijn vakken" link={{ label: 'Alle vakken', to: 'vakken' }} className="overview__courses">
       <ul role="list" className="course-list">
-        {courses.map(({ id, name, credits, year, isResit, score, progress, results }) => (
+        {featuredCourses.map(({ id, name, credits, year, isResit, score, progress, results }) => (
           <li key={id} className="course">
             {/* Dezelfde name: er staat altijd maximaal één vak open */}
             <details name="overview-course">
