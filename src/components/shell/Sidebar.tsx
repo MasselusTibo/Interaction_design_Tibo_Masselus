@@ -1,5 +1,6 @@
-import { screens, unreadMessages } from '../../data/mockData'
+import { screens } from '../../data/mockData'
 import { screenHref } from '../../hooks/useHashRoute'
+import { useMessages } from '../../hooks/useMessages'
 import type { ScreenId, ThemePreference } from '../../types'
 import { Logo } from '../ui/Logo'
 import type { NavItem } from './navItems'
@@ -15,7 +16,8 @@ interface SidebarProps {
 function NavLink({ item, current }: { item: NavItem; current: ScreenId }) {
   const { id, icon: Icon } = item
   const isCurrent = id === current
-  const count = id === 'berichten' ? unreadMessages : 0
+  const { unread } = useMessages()
+  const count = id === 'berichten' ? unread.length : 0
   return (
     <a className="nav-link" href={screenHref(id)} aria-current={isCurrent ? 'page' : undefined}>
       <Icon aria-hidden="true" />

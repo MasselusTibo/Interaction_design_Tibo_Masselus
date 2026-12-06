@@ -51,19 +51,22 @@ Extra:
 - **Agenda** (`screens/agenda/`): wisselen tussen dag, week en maand, en bladeren door de weken. Een les in de weekweergave opent haar details in een native `popover`.
 - **Vakken** (`screens/courses/`): filteren en sorteren, waarbij de kaarten naar hun nieuwe plek schuiven. "Open vak" opent een native `<dialog>` via `command` en `commandfor`, zonder JavaScript.
 - **Deadlines** (`screens/deadlines/`): filteren op status en vak, en sorteren op datum, vak of gewicht. Een deadline klapt open met native `<details>`; stappen afvinken doet de voortgangsbalk meegroeien en wordt bewaard.
+- **Resultaten** (`screens/results/`): de lijngrafiek (custom SVG) tekent zichzelf van links naar rechts. De tabel wordt op een smalle kaart een lijst, met enkel CSS.
+- **Berichten** (`screens/messages/`): elk bericht heeft een eigen URL. De markering in de lijst glijdt naar het bericht dat je opent. Een antwoord komt omhoog uit het tekstvak en de knop wordt een vinkje. Gelezen/ongelezen en antwoorden worden bewaard (er wordt niets echt verstuurd), en de teller in de navigatie telt mee.
 
 ## Nieuwe CSS features
 
-1. **Container queries** (`overview.css`, `agenda.css`, `deadlines.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`).
+1. **Container queries** (`overview.css`, `agenda.css`, `deadlines.css`, `results.css`, `messages.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`), en de resultatentabel wordt een lijst als haar kaart smal is (`@container results-table`).
 2. **`:has()`** (`ui.css`, `shell.css`, `overview.css`, `agenda.css`): chips, taken, de dagkiezer en de thema-schakelaar krijgen hun stijl van de verborgen native radio button of checkbox in de label, zonder extra classes uit React.
 
-Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cascade layers, `light-dark()`, `@starting-style`, `popover`, anchor positioning (details van een les), scroll snapping (weekweergave op mobiel), `reading-flow`, media query ranges en logical properties.
+Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cascade layers, `light-dark()`, `@starting-style`, `popover`, anchor positioning (details van een les, markering in Berichten), `field-sizing` (tekstvak dat meegroeit), scroll snapping (weekweergave op mobiel), `reading-flow`, media query ranges en logical properties.
 
 ## View transitions
 
 - **Wisselen tussen schermen** (`useHashRoute.ts` en `shell.css`): de inhoud faadt en schuift in, de navigatie blijft staan.
 - **Deadlines filteren of sorteren** (`DeadlinesCard.tsx`, `DeadlinesScreen.tsx`) en **vakken filteren of sorteren** (`CoursesScreen.tsx`): elk item heeft een eigen `view-transition-name` (`.filter-item` in `ui.css`).
 - **Bladeren in de agenda** (`AgendaScreen.tsx` en `agenda.css`): de kalender schuift naar links als je vooruit gaat in de tijd, en naar rechts als je teruggaat.
+- **Een bericht openen** (`useHashRoute.ts` en `messages.css`): het nieuwe bericht schuift in. Op mobiel schuift het in de plaats van de lijst, en terug in de andere richting.
 
 `withViewTransition.ts` start de overgang en slaat ze over bij `prefers-reduced-motion`.
 
@@ -83,5 +86,10 @@ Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cas
 - Deadlines: wat er verschijnt als je een deadline openklapt (uitleg en stappen) was niet uitgewerkt in Figma. Op mobiel staan daar ook het soort opdracht en het gewicht.
 - Deadlines: de kalender vult de breedte van de kaart en toont ook op mobiel de weeknummers en totalen.
 - Deadlines: "Schetsen dataverhaal" is 1 dag op voorhand ingediend; in Figma stond "op de dag zelf", wat niet klopte met de datums.
+- Resultaten: in Figma stonden maar 3 van de 8 geslaagde vakken uit jaar 1. De 5 andere zijn toegevoegd, zodat 8 / 10 vakken en 50 SP kloppen met de tabel. Ook Creative Lab (nog geen score) staat erbij.
+- Resultaten: de tabel heeft ook op desktop een titel, en op mobiel staat bij een tussentijdse score een * in plaats van "(tussentijds)".
+- Berichten, mobiel: in Figma was enkel de lijst uitgewerkt. Een bericht opent er op de plaats van de lijst, met een link terug. De lijst toont daar geen gekozen bericht.
+- Berichten: de inhoud van de andere berichten en de verstuurde antwoorden zijn bijgemaakt. De bijlage is een echte, kleine pdf, dus de grootte verschilt van Figma.
+- Berichten: is het bericht nog ongelezen, dan staat er "Markeer als gelezen" op de knop.
 - Zoekveld en meldingen in de header hebben nog geen functie.
-- De andere schermen tonen nog een placeholder.
+- Instellingen toont nog een placeholder.

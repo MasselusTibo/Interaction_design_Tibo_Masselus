@@ -2,8 +2,8 @@ import { CoursesCard } from './CoursesCard'
 import { CreditsCard } from './CreditsCard'
 import { DeadlinesCard } from './DeadlinesCard'
 import { GoalsCard } from './GoalsCard'
-import { KpiList } from './KpiList'
 import { MessagesCard } from './MessagesCard'
+import { OverviewKpis } from './OverviewKpis'
 import { StudyTimeCard } from './StudyTimeCard'
 import { TodayCard } from './TodayCard'
 import './overview.css'
@@ -15,7 +15,7 @@ import './overview.css'
 export function OverviewScreen() {
   return (
     <div className="overview">
-      <KpiList />
+      <OverviewKpis />
       <TodayCard />
       <DeadlinesCard />
       <StudyTimeCard />

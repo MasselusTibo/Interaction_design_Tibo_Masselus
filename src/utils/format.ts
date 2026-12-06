@@ -39,6 +39,17 @@ export const formatWeekdayShort = (iso: string) =>
 /** bv. "18 nov" */
 export const formatShortDate = (iso: string) => `${formatDayNumber(iso)} ${formatMonthShort(iso)}`
 
+/** Kort moment in het verleden: "09:12", "gisteren", "vr" of "8 nov" */
+export const formatRelativeDay = (now: string, iso: string) => {
+  const days = daysBetween(iso, now)
+  if (days === 0) return formatTime(iso)
+  if (days === 1) return 'gisteren'
+  return days < 6 ? formatWeekdayShort(iso) : formatShortDate(iso)
+}
+
+/** bv. "ma 16 nov, 09:12" */
+export const formatMoment = (iso: string) => `${formatWeekdayShort(iso)} ${formatShortDate(iso)}, ${formatTime(iso)}`
+
 /** bv. "november 2026" */
 export const formatMonth = (iso: string) =>
   new Date(iso).toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' })

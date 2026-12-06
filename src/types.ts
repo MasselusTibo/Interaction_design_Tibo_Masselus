@@ -126,11 +126,59 @@ export interface Task {
   done: boolean
 }
 
+export interface Attachment {
+  name: string
+  size: string
+  /** Pad binnen de map public */
+  path: string
+}
+
 export interface Message {
   id: string
+  /** Naam in de lijst, eventueel met het vak */
   sender: string
+  /** Volledige naam boven het bericht */
+  name: string
+  role: string
   initials: string
+  category: 'teacher' | 'administration'
   subject: string
-  time: string
+  sentAt: string
   unread: boolean
+  /** Alinea's; een array is een genummerde lijst */
+  body: (string | string[])[]
+  attachment?: Attachment
+}
+
+export interface Reply {
+  id: string
+  messageId: string
+  text: string
+  sentAt: string
+}
+
+/** Eindresultaat van een vak uit een vorig jaar */
+export interface FinalResult {
+  course: string
+  credits: number
+  firstAttempt: number
+  secondAttempt?: number
+  /** Maand van de herkansing, als het vak nog niet geslaagd is */
+  resitIn?: string
+}
+
+export interface AveragePoint {
+  label: string
+  /** Kort label voor een smalle grafiek */
+  shortLabel: string
+  score: number
+  /** Tussentijds: telt nog niet als eindcijfer */
+  isProvisional?: boolean
+}
+
+export interface YearCredits {
+  year: number
+  total: number
+  earned: number
+  running: number
 }

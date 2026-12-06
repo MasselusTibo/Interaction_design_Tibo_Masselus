@@ -1,0 +1,301 @@
+@layer layout {
+  .results {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+
+    @container screen (width >= 44rem) {
+      gap: var(--space-4);
+    }
+
+    /* 12 kolommen: grafiek 8, studiepunten 4, de rest over de volle breedte */
+    @container screen (width >= 56rem) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+
+      > * {
+        grid-column: 1 / -1;
+      }
+
+      > .results__average {
+        grid-column: span 8;
+      }
+
+      > .results__credits {
+        grid-column: span 4;
+      }
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Lijngrafiek (svg) ---------- */
+  .results__average {
+    container: average / inline-size;
+  }
+
+  .line-chart {
+    inline-size: 100%;
+    block-size: 15rem;
+    overflow: visible;
+
+    text {
+      fill: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .line-chart__grid {
+      stroke: var(--color-chart-grid);
+    }
+
+    .line-chart__pass {
+      stroke: var(--color-text-danger);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 4;
+    }
+
+    .line-chart__pass-label {
+      fill: var(--color-text-danger);
+      font: var(--text-label-s);
+      text-anchor: end;
+    }
+
+    /* Elk stuk begint pas als het vorige klaar is, zodat het één doorlopende lijn lijkt */
+    .line-chart__line {
+      stroke: var(--color-chart-1);
+      stroke-width: 3;
+      stroke-dasharray: 1;
+      animation: line-draw 250ms linear both;
+      animation-delay: calc(var(--index) * 250ms);
+    }
+
+    .line-chart__point {
+      animation: fade-in var(--duration-base) var(--ease-out) both;
+      animation-delay: calc(var(--index) * 250ms);
+    }
+
+    circle {
+      fill: var(--color-chart-1);
+      stroke: var(--color-chart-1);
+      stroke-width: 2;
+    }
+
+    .line-chart__value,
+    .line-chart__label {
+      text-anchor: middle;
+    }
+
+    /* Rand in de kaartkleur: de rasterlijnen lopen niet door de cijfers */
+    .line-chart__value {
+      fill: var(--color-text-primary);
+      stroke: var(--color-bg-surface);
+      stroke-width: 4;
+      stroke-linejoin: round;
+      paint-order: stroke;
+      font: var(--text-label-s);
+    }
+
+    .line-chart__short {
+      display: none;
+    }
+
+    @container average (width < 28rem) {
+      .line-chart__long {
+        display: none;
+      }
+
+      .line-chart__short {
+        display: inline;
+      }
+    }
+
+    /* Tussentijds: open bolletje en vet label */
+    [data-provisional] {
+      circle {
+        fill: var(--color-bg-surface);
+      }
+
+      .line-chart__label {
+        fill: var(--color-text-primary);
+        font: var(--text-label-s);
+      }
+    }
+  }
+
+  /* ---------- Studiepunten per jaar ---------- */
+  .year-credits {
+    display: grid;
+    gap: var(--space-2);
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-1) var(--space-2);
+      color: var(--color-text-secondary);
+    }
+
+    h3 {
+      color: var(--color-text-primary);
+    }
+
+    .progress {
+      flex: 1 1 100%;
+    }
+  }
+
+  .year-credits__note,
+  .results__footnote {
+    color: var(--color-text-secondary);
+    font: var(--text-caption);
+  }
+
+  /* ---------- Tabel ---------- */
+  .results__table {
+    container: results-table / inline-size;
+  }
+
+  .results-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    color: var(--color-text-secondary);
+
+    th,
+    td {
+      padding: var(--space-2);
+      text-align: start;
+    }
+
+    thead th {
+      padding-block: var(--space-1);
+      font: var(--text-label-s);
+    }
+
+    tbody th {
+      color: var(--color-text-primary);
+      font: var(--text-body-m);
+    }
+
+    tbody tr:not(.results-table__group) {
+      border-block-start: var(--border-width-default) solid var(--color-border-default);
+      transition: background-color var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+    }
+
+    .results-table__group th {
+      padding-block-start: var(--space-3);
+      font: var(--text-body-m-strong);
+    }
+
+    .results-table__first,
+    .results-table__second[data-score] {
+      color: var(--color-text-primary);
+      font: var(--text-body-m-strong);
+    }
+
+    .results-table__first[data-failed] {
+      color: var(--color-text-danger);
+    }
+
+    /* Smalle kaart: elke rij wordt een item met vak + status, en de cijfers eronder */
+    @container results-table (width < 36rem) {
+      &,
+      tbody {
+        display: block;
+      }
+
+      thead {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 0.25rem;
+        padding-block: var(--space-2);
+      }
+
+      th,
+      td {
+        padding: 0;
+      }
+
+      tbody th {
+        flex: 1 1 calc(100% - 9rem);
+        font: var(--text-body-m-strong);
+      }
+
+      .results-table__status {
+        order: 1;
+      }
+
+      .results-table__year,
+      .results-table__second[data-empty] {
+        display: none;
+      }
+
+      .results-table__credits,
+      .results-table__first,
+      .results-table__second,
+      .results-table__second[data-score] {
+        order: 2;
+        color: var(--color-text-secondary);
+        font: var(--text-caption);
+      }
+
+      /* Nog niet geslaagd: de hele regel met cijfers in het rood */
+      tr:has([data-failed]):not(:has([data-score])) td {
+        color: var(--color-text-danger);
+      }
+
+      /* Dwingt de cijfers naar een nieuwe regel */
+      tr:not(.results-table__group)::after {
+        content: '';
+        order: 1;
+        flex: 1 0 100%;
+      }
+
+      /* De kolomtitels zijn weg, dus krijgt elk cijfer zijn eigen label */
+      .results-table__credits::after {
+        content: ' SP';
+      }
+
+      .results-table__first::before {
+        content: '· 1e zit ';
+      }
+
+      .results-table__second::before {
+        content: '· 2e zit ';
+      }
+
+      .results-table__group {
+        padding-block: var(--space-2) 0;
+
+        th {
+          padding: 0;
+          color: var(--color-text-secondary);
+          font: var(--text-label-s);
+          text-transform: uppercase;
+        }
+      }
+
+      tbody .results-table__group + tr:not(.results-table__group) {
+        border-block-start: 0;
+      }
+    }
+  }
+}
+
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

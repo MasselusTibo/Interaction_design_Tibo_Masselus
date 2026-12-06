@@ -12,12 +12,18 @@ const SCREEN_IDS: ScreenId[] = [
   'instellingen',
 ]
 
-function parseHash(hash: string): ScreenId {
-  const id = hash.replace(/^#\/?/, '')
-  return (SCREEN_IDS as string[]).includes(id) ? (id as ScreenId) : 'overzicht'
+interface Route {
+  screen: ScreenId
+  /** Onderdeel van een scherm, bv. het bericht in #/berichten/feedback */
+  item?: string
 }
 
-export const screenHref = (id: ScreenId) => `#/${id}`
+function parseHash(hash: string): Route {
+  const [id, item] = hash.replace(/^#\/?/, '').split('/')
+  return (SCREEN_IDS as string[]).includes(id) ? { screen: id as ScreenId, item } : { screen: 'overzicht' }
+}
+
+export const screenHref = (id: ScreenId, item?: string) => (item ? `#/${id}/${item}` : `#/${id}`)
 
 /**
  * Eenvoudige routing via de URL-hash (#/agenda). Links zijn gewone <a href>,
@@ -25,18 +31,19 @@ export const screenHref = (id: ScreenId) => `#/${id}`
  * Elke wissel van scherm loopt via een view transition.
  */
 export function useHashRoute() {
-  const [screen, setScreen] = useState<ScreenId>(() => parseHash(window.location.hash))
+  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
 
   useEffect(() => {
     const onHashChange = () => {
       // Enkel routes (#/...) wisselen van scherm; ankers zoals #main (skip-link) niet.
       if (window.location.hash && !window.location.hash.startsWith('#/')) return
       const next = parseHash(window.location.hash)
-      withViewTransition(() => setScreen(next), 'screen')
+      const kind = next.screen !== route.screen ? 'screen' : next.item ? 'message-open' : 'message-close'
+      withViewTransition(() => setRoute(next), kind)
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
+  }, [route.screen])
 
-  return screen
+  return route
 }

@@ -1,0 +1,337 @@
+@layer layout {
+  .messages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+
+    /* 12 kolommen: lijst 5, bericht 7 */
+    @container screen (width >= 56rem) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+
+      > .inbox {
+        grid-column: span 5;
+      }
+
+      > .message-view {
+        grid-column: span 7;
+      }
+    }
+  }
+}
+
+@layer components {
+  /* Smal: ofwel de lijst, ofwel het bericht (in deze laag, want .card zet ook display) */
+  .messages {
+    @container screen (width < 56rem) {
+      &[data-open] > .inbox,
+      &:not([data-open]) > .message-view {
+        display: none;
+      }
+    }
+  }
+
+  /* ---------- Lijst ---------- */
+  .inbox__list {
+    --message-padding: var(--space-2);
+
+    position: relative;
+    isolation: isolate;
+
+    @container screen (width >= 56rem) {
+      .message[aria-current] {
+        background-color: var(--color-bg-brand-subtle);
+      }
+
+      /*
+       * Anchor positioning: één markering achter de lijst, vastgemaakt aan het open bericht.
+       * Verandert het anker, dan glijdt ze naar de nieuwe rij.
+       */
+      @supports (anchor-name: --open-message) {
+        .message[aria-current] {
+          anchor-name: --open-message;
+          background-color: transparent;
+        }
+
+        &:has([aria-current])::before {
+          content: '';
+          position: absolute;
+          position-anchor: --open-message;
+          inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+          z-index: -1;
+          border-radius: var(--radius-md);
+          background-color: var(--color-bg-brand-subtle);
+          transition: inset var(--duration-slow) var(--ease-out);
+        }
+      }
+    }
+  }
+
+  .inbox__empty {
+    padding-block: var(--space-3);
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  /* ---------- Bericht ---------- */
+  .message-view {
+    gap: var(--space-3);
+
+    h2 {
+      border-radius: var(--radius-xs);
+      font: var(--text-heading-h2);
+      letter-spacing: var(--letter-spacing-tight);
+      overflow-wrap: anywhere;
+
+      &:focus:not(:focus-visible) {
+        outline: none;
+      }
+    }
+
+    .message-view__back {
+      display: inline-flex;
+      align-items: center;
+      align-self: start;
+      gap: var(--space-1);
+      min-block-size: var(--size-touch-target);
+      margin-block: calc(var(--space-1) * -1);
+      border-radius: var(--radius-xs);
+      font: var(--text-body-m-strong);
+      text-decoration: none;
+
+      svg {
+        inline-size: var(--size-icon-md);
+        block-size: var(--size-icon-md);
+      }
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      @container screen (width >= 56rem) {
+        display: none;
+      }
+    }
+
+    .message-view__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-1) var(--space-2);
+
+      > div {
+        flex: 1 1 12rem;
+        min-inline-size: 0;
+      }
+    }
+
+    .message-view__name {
+      font: var(--text-body-m-strong);
+    }
+
+    .message-view__meta {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .message-view__body {
+      display: grid;
+      gap: var(--space-3);
+      max-inline-size: 70ch;
+      font: var(--text-body-l);
+
+      ol {
+        padding-inline-start: var(--space-3);
+        list-style: decimal;
+      }
+    }
+  }
+
+  .attachment {
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: var(--space-2);
+    max-inline-size: 100%;
+    padding: var(--space-2);
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      background-color: var(--color-bg-hover);
+    }
+
+    .attachment__type {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      inline-size: var(--space-6);
+      block-size: var(--space-6);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg-danger-subtle);
+      color: var(--color-text-danger);
+      font: var(--text-label-s);
+    }
+
+    .attachment__name {
+      display: block;
+      font: var(--text-body-m-strong);
+    }
+
+    .attachment__size {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+  }
+
+  /* ---------- Antwoorden ---------- */
+  .reply-list {
+    display: grid;
+    gap: var(--space-2);
+
+    /* Een nieuw antwoord komt omhoog uit het tekstvak */
+    li {
+      justify-self: end;
+      max-inline-size: min(100%, 32rem);
+      padding: var(--space-2);
+      border-radius: var(--radius-md) var(--radius-md) var(--radius-xs);
+      background-color: var(--color-bg-brand-subtle);
+      transform-origin: 100% 100%;
+      transition:
+        opacity var(--duration-slow) var(--ease-out),
+        scale var(--duration-slow) var(--ease-out),
+        translate var(--duration-slow) var(--ease-out);
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.9;
+        translate: 0 var(--space-6);
+      }
+    }
+
+    .reply-list__meta {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .reply-list__text {
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+  }
+
+  .reply-form {
+    display: grid;
+    gap: var(--space-2);
+    padding-block-start: var(--space-3);
+    border-block-start: var(--border-width-default) solid var(--color-border-default);
+
+    label {
+      font: var(--text-body-m-strong);
+    }
+
+    /* field-sizing: het tekstvak groeit mee met wat je typt, zonder JavaScript */
+    textarea {
+      field-sizing: content;
+      inline-size: 100%;
+      min-block-size: 7.5rem;
+      max-block-size: 20rem;
+      padding: var(--space-2);
+      border: var(--border-width-default) solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-primary);
+      font: var(--text-body-m);
+      resize: vertical;
+
+      &::placeholder {
+        color: var(--color-text-tertiary);
+        opacity: 1;
+      }
+    }
+
+    .reply-form__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .button[data-sent] svg {
+      animation: sent-pop var(--duration-slow) var(--ease-out);
+    }
+  }
+
+  /* ---------- View transition: een bericht openen of sluiten ---------- */
+  :root:is([data-transition='message-open'], [data-transition='message-close']) {
+    /* Breed: enkel het bericht wisselt. Smal: de lijst en het bericht schuiven over elkaar */
+    .message-view {
+      @container screen (width >= 56rem) {
+        view-transition-name: message;
+      }
+    }
+
+    .messages {
+      @container screen (width < 56rem) {
+        view-transition-name: message;
+      }
+    }
+
+    /* De rest blijft live, zodat de markering in de lijst kan glijden */
+    &::view-transition-old(root) {
+      display: none;
+    }
+
+    &::view-transition-new(root) {
+      animation: none;
+    }
+
+    &::view-transition-old(message),
+    &::view-transition-new(message) {
+      block-size: auto;
+    }
+
+    &::view-transition-old(message) {
+      animation: message-out var(--duration-fast) var(--ease-out) both;
+    }
+
+    &::view-transition-new(message) {
+      animation: message-in var(--duration-slow) var(--ease-out) both;
+    }
+  }
+
+  :root[data-transition='message-open'] {
+    --message-from: var(--space-4);
+  }
+
+  :root[data-transition='message-close'] {
+    --message-from: calc(var(--space-4) * -1);
+  }
+}
+
+@keyframes message-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--message-from) * -1) 0;
+  }
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    translate: var(--message-from) 0;
+  }
+}
+
+@keyframes sent-pop {
+  from {
+    scale: 0;
+    rotate: -45deg;
+  }
+  60% {
+    scale: 1.25;
+  }
+}

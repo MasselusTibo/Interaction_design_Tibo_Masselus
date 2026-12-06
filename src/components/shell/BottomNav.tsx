@@ -1,6 +1,7 @@
 import { Menu } from 'lucide-react'
-import { screens, unreadMessages } from '../../data/mockData'
+import { screens } from '../../data/mockData'
 import { screenHref } from '../../hooks/useHashRoute'
+import { useMessages } from '../../hooks/useMessages'
 import type { ScreenId } from '../../types'
 import { bottomNav, moreNav } from './navItems'
 
@@ -15,6 +16,7 @@ interface BottomNavProps {
  * Escape en klikken buiten het menu werken zonder JavaScript.
  */
 export function BottomNav({ current }: BottomNavProps) {
+  const { unread } = useMessages()
   const moreIsCurrent = moreNav.some((item) => item.id === current)
 
   return (
@@ -52,9 +54,9 @@ export function BottomNav({ current }: BottomNavProps) {
               <a className="more-menu__link" href={screenHref(id)} aria-current={id === current ? 'page' : undefined}>
                 <Icon aria-hidden="true" />
                 <span>{screens[id].label}</span>
-                {id === 'berichten' && (
+                {id === 'berichten' && unread.length > 0 && (
                   <span className="nav-link__count">
-                    {unreadMessages}
+                    {unread.length}
                     <span className="visually-hidden"> ongelezen</span>
                   </span>
                 )}

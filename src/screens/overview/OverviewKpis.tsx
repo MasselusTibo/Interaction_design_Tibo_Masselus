@@ -1,16 +1,8 @@
-import type { LucideIcon } from 'lucide-react'
 import { BookOpen, ChartLine, Clock, Target } from 'lucide-react'
+import type { Kpi } from '../../components/ui/KpiList'
+import { KpiList } from '../../components/ui/KpiList'
 import { average, credits, nextDeadline, NOW, studiedThisWeek, weeklyStudyGoal } from '../../data/mockData'
 import { daysBetween, formatNumber, pluralize } from '../../utils/format'
-
-interface Kpi {
-  label: string
-  value: string
-  note: string
-  tone: 'warning' | 'brand' | 'info' | 'success'
-  noteTone?: 'warning' | 'success'
-  icon: LucideIcon
-}
 
 const kpis: Kpi[] = [
   {
@@ -45,23 +37,6 @@ const kpis: Kpi[] = [
   },
 ]
 
-export function KpiList() {
-  return (
-    <section className="overview__kpis" aria-label="Kerncijfers">
-      <dl className="kpi-list">
-        {kpis.map(({ label, value, note, tone, noteTone, icon: Icon }) => (
-          <div key={label} className="card kpi">
-            <dt className="kpi__label">
-              <span className={`kpi__icon kpi__icon--${tone}`} aria-hidden="true">
-                <Icon />
-              </span>
-              {label}
-            </dt>
-            <dd className="kpi__value">{value}</dd>
-            <dd className={`kpi__note ${noteTone ? `kpi__note--${noteTone}` : ''}`}>{note}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  )
+export function OverviewKpis() {
+  return <KpiList items={kpis} className="overview__kpis" />
 }

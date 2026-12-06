@@ -1,8 +1,10 @@
 import type {
+  AveragePoint,
   Course,
   Deadline,
   DeadlineStatus,
   Exam,
+  FinalResult,
   Lesson,
   Message,
   ScreenId,
@@ -11,6 +13,7 @@ import type {
   StudyPeriod,
   StudySeries,
   Task,
+  YearCredits,
 } from '../types'
 import { addDays, capitalize, formatLongDate, isSameDay, isSameWeek, pluralize } from '../utils/format'
 
@@ -333,7 +336,44 @@ export const studyTime: Record<StudyPeriod, StudySeries> = {
   },
 }
 
-export const credits = { total: 180, earned: 50, enrolled: 44 }
+export const PASS_SCORE = 10
+
+export const firstYearResults: FinalResult[] = [
+  { course: 'Web Basics', credits: 6, firstAttempt: 14 },
+  { course: 'Programming Basics', credits: 6, firstAttempt: 13 },
+  { course: 'Design Basics', credits: 4, firstAttempt: 15 },
+  { course: 'User Interface Design', credits: 6, firstAttempt: 14 },
+  { course: 'Digital Media', credits: 8, firstAttempt: 12 },
+  { course: 'Project 1', credits: 8, firstAttempt: 15 },
+  { course: 'IT & Business', credits: 6, firstAttempt: 11 },
+  { course: 'Computer Networks', credits: 6, firstAttempt: 9, secondAttempt: 12 },
+  { course: 'Backend Development', credits: 6, firstAttempt: 8, resitIn: 'jan' },
+  { course: 'Databases', credits: 4, firstAttempt: 9, resitIn: 'jan' },
+]
+
+export const hasPassed = ({ firstAttempt, secondAttempt = 0 }: FinalResult) =>
+  Math.max(firstAttempt, secondAttempt) >= PASS_SCORE
+
+export const passedResults = firstYearResults.filter(hasPassed)
+
+export const credits = {
+  total: 180,
+  earned: passedResults.reduce((sum, result) => sum + result.credits, 0),
+  enrolled: 44,
+}
+
+export const creditsPerYear: YearCredits[] = [
+  { year: 1, total: 60, earned: credits.earned, running: 0 },
+  { year: 2, total: 60, earned: 0, running: 34 },
+  { year: 3, total: 60, earned: 0, running: 0 },
+]
+
+export const averageHistory: AveragePoint[] = [
+  { label: 'Jr 1 · jan', shortLabel: 'Jr 1 jan', score: 12.8 },
+  { label: 'Jr 1 · juni', shortLabel: 'Jr 1 juni', score: 13.6 },
+  { label: 'Jr 1 · 2e zit', shortLabel: '2e zit', score: 12.1 },
+  { label: 'Jr 2 · tussentijds', shortLabel: 'Jr 2 nu', score: 14.2, isProvisional: true },
+]
 
 export const average = { score: 14.2, change: 0.6 }
 
@@ -477,10 +517,146 @@ export const initialTasks: Task[] = [
 ]
 
 export const messages: Message[] = [
-  { id: 'feedback', sender: 'Leen Maes · UX Design', initials: 'LM', subject: 'Feedback op je wireframes staat online', time: '09:12', unread: true },
-  { id: 'examenrooster', sender: 'Administratie', initials: 'AD', subject: 'Examenrooster januari is gepubliceerd', time: 'gisteren', unread: true },
-  { id: 'labo', sender: 'Dhr. Vandenberghe', initials: 'JV', subject: 'Labo dinsdag verplaatst naar B.3.010', time: 'gisteren', unread: true },
-  { id: 'bib', sender: 'Campus Kortrijk', initials: 'CK', subject: 'Bib open tot 22u tijdens de blok', time: 'vr', unread: false },
+  {
+    id: 'feedback',
+    sender: 'Leen Maes · UX Design',
+    name: 'Leen Maes',
+    role: 'Docent UX Design',
+    initials: 'LM',
+    category: 'teacher',
+    subject: 'Feedback op je wireframes staat online',
+    sentAt: '2026-11-16T09:12',
+    unread: true,
+    body: [
+      'Hoi Noor,',
+      'Ik heb je wireframes voor het studentendashboard bekeken. De structuur is duidelijk en je kiest goed wat er bovenaan staat. Twee dingen om nog naar te kijken:',
+      [
+        'De deadlines en het lesrooster vragen allebei veel aandacht. Maak er één visueel rustiger.',
+        'Op mobiel mis ik nog de navigatie. Werk een bottom bar uit.',
+      ],
+      'De feedback staat ook als opmerking in Leho. Succes met de laatste versie!',
+      'Leen',
+    ],
+    attachment: { name: 'feedback-wireframes.pdf', size: '1 kB', path: 'bijlagen/feedback-wireframes.pdf' },
+  },
+  {
+    id: 'examenrooster',
+    sender: 'Administratie',
+    name: 'Administratie',
+    role: 'Studentenadministratie MCT',
+    initials: 'AD',
+    category: 'administration',
+    subject: 'Examenrooster januari is gepubliceerd',
+    sentAt: '2026-11-15T17:30',
+    unread: true,
+    body: [
+      'Beste student,',
+      'Het examenrooster voor januari staat online. Je eerste examen is Data Visualisation, op vrijdag 8 januari om 09:00 in lokaal GKG A.0.201.',
+      'Je vindt al je examens in je agenda. Kijk ook je herkansingen uit jaar 1 na. Klopt er iets niet? Laat het ons weten voor 27 november.',
+      'De studentenadministratie',
+    ],
+  },
+  {
+    id: 'labo',
+    sender: 'Dhr. Vandenberghe',
+    name: 'Dhr. Vandenberghe',
+    role: 'Docent Frontend Development',
+    initials: 'JV',
+    category: 'teacher',
+    subject: 'Labo dinsdag verplaatst naar B.3.010',
+    sentAt: '2026-11-15T14:05',
+    unread: true,
+    body: [
+      'Dag iedereen,',
+      'Het labo Frontend Development van dinsdag 17 november gaat door in lokaal B.3.010 in plaats van B.3.012. Het uur blijft hetzelfde: 13:45.',
+      'Het lokaal in de agenda wordt nog aangepast. Breng de laatste versie van je portfolio mee, dan overlopen we die samen.',
+      'Tot dinsdag!',
+    ],
+  },
+  {
+    id: 'bib',
+    sender: 'Campus Kortrijk',
+    name: 'Campus Kortrijk',
+    role: 'Bibliotheek en onthaal',
+    initials: 'CK',
+    category: 'administration',
+    subject: 'Bib open tot 22u tijdens de blok',
+    sentAt: '2026-11-13T11:20',
+    unread: false,
+    body: [
+      'Beste student,',
+      'Tijdens de blok en de examens blijft de bibliotheek op weekdagen open tot 22u. Je hoeft geen plaats te reserveren.',
+      'Voor groepswerk kan je een apart lokaal vragen aan het onthaal.',
+      'Veel succes met studeren!',
+    ],
+  },
+  {
+    id: 'quiz',
+    sender: 'Mevr. Claeys',
+    name: 'Mevr. Claeys',
+    role: 'Docent Data Visualisation',
+    initials: 'EC',
+    category: 'teacher',
+    subject: 'Quiz 5: oefenvragen staan op Leho',
+    sentAt: '2026-11-12T16:40',
+    unread: false,
+    body: [
+      'Hallo allemaal,',
+      'De oefenvragen voor de quiz over hoofdstuk 5 staan op Leho. De quiz zelf is op dinsdag 24 november. Let vooral op:',
+      ['het verschil tussen sequentiële en divergerende kleurschalen;', 'wanneer een as niet op nul hoeft te beginnen.'],
+      'Vragen? Stel ze in het labo van donderdag.',
+    ],
+  },
+  {
+    id: 'studiebegeleiding',
+    sender: 'Studentenvoorzieningen',
+    name: 'Studentenvoorzieningen',
+    role: 'Studiebegeleiding',
+    initials: 'SV',
+    category: 'administration',
+    subject: 'Studiebegeleiding: inloopmoment woensdag',
+    sentAt: '2026-11-11T10:15',
+    unread: false,
+    body: [
+      'Dag Noor,',
+      'Op woensdag 18 november is er een inloopmoment studiebegeleiding, van 13:00 tot 15:00 in lokaal GKG A.0.110. Je kan er terecht met vragen over je planning, studiemethode of herkansingen.',
+      'Een afspraak maken hoeft niet.',
+    ],
+  },
+  {
+    id: 'herkansing',
+    sender: 'Dhr. Lambrecht',
+    name: 'Dhr. Lambrecht',
+    role: 'Docent Backend Development',
+    initials: 'PL',
+    category: 'teacher',
+    subject: 'Herkansing Backend: info en planning',
+    sentAt: '2026-11-10T15:00',
+    unread: false,
+    body: [
+      'Dag Noor,',
+      'Je herkansing Backend Development is op maandag 18 januari om 09:00, in lokaal GKG B.2.204. Je legt hetzelfde examen af als de studenten van jaar 1.',
+      'Ik raad je aan om de labo’s mee te volgen en die op tijd in te dienen. Zo weet je snel waar het nog moeilijk gaat.',
+      'Groeten, P. Lambrecht',
+    ],
+  },
+  {
+    id: 'er-diagram',
+    sender: 'Mevr. Goossens',
+    name: 'Mevr. Goossens',
+    role: 'Docent Databases',
+    initials: 'AG',
+    category: 'teacher',
+    subject: 'Feedback op je ER-diagram',
+    sentAt: '2026-11-08T19:25',
+    unread: false,
+    body: [
+      'Dag Noor,',
+      'Je ER-diagram zit goed in elkaar, maar de relatie tussen student en vak klopt nog niet. Dat is een veel-op-veelrelatie, dus je hebt een tussentabel nodig.',
+      'Herwerk het diagram en dien het opnieuw in voor 27 november.',
+      'Mevr. Goossens',
+    ],
+  },
 ]
 
 /* ---------- Afgeleide waarden: berekend, zodat koppen en lijsten altijd overeenkomen ---------- */
@@ -500,8 +676,6 @@ export const upcomingLessons = (course: Course) =>
 export const nextDeadline = deadlines.find((deadline) => deadline.status === 'todo')
 
 export const studiedThisWeek = studyTime.week.points.reduce((sum, point) => sum + point.hours, 0)
-
-export const unreadMessages = messages.filter((message) => message.unread).length
 
 const lessonsLeft = todaysLessons.filter((lesson) => lesson.start > NOW).length
 const deadlinesThisWeek = deadlines.filter(
@@ -543,7 +717,7 @@ export const screens: Record<ScreenId, ScreenMeta> = {
     id: 'berichten',
     label: 'Berichten',
     title: 'Berichten',
-    eyebrow: `${unreadMessages} ongelezen`,
+    eyebrow: `${messages.length} berichten`,
   },
   instellingen: {
     id: 'instellingen',
