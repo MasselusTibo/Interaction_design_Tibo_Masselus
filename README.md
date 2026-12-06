@@ -50,10 +50,11 @@ Extra:
 - **Vakken openklappen** (Overzicht): native `<details>`.
 - **Agenda** (`screens/agenda/`): wisselen tussen dag, week en maand, en bladeren door de weken. Een les in de weekweergave opent haar details in een native `popover`.
 - **Vakken** (`screens/courses/`): filteren en sorteren, waarbij de kaarten naar hun nieuwe plek schuiven. "Open vak" opent een native `<dialog>` via `command` en `commandfor`, zonder JavaScript.
+- **Deadlines** (`screens/deadlines/`): filteren op status en vak, en sorteren op datum, vak of gewicht. Een deadline klapt open met native `<details>`; stappen afvinken doet de voortgangsbalk meegroeien en wordt bewaard.
 
 ## Nieuwe CSS features
 
-1. **Container queries** (`overview.css`, `agenda.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`).
+1. **Container queries** (`overview.css`, `agenda.css`, `deadlines.css`): het raster van een scherm kijkt naar de breedte van de inhoud (`@container screen`), niet naar het venster. De deadline-rijen kijken naar de breedte van hun eigen lijst (`@container deadlines`).
 2. **`:has()`** (`ui.css`, `shell.css`, `overview.css`, `agenda.css`): chips, taken, de dagkiezer en de thema-schakelaar krijgen hun stijl van de verborgen native radio button of checkbox in de label, zonder extra classes uit React.
 
 Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cascade layers, `light-dark()`, `@starting-style`, `popover`, anchor positioning (details van een les), scroll snapping (weekweergave op mobiel), `reading-flow`, media query ranges en logical properties.
@@ -61,7 +62,7 @@ Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cas
 ## View transitions
 
 - **Wisselen tussen schermen** (`useHashRoute.ts` en `shell.css`): de inhoud faadt en schuift in, de navigatie blijft staan.
-- **Deadlines filteren** (`DeadlinesCard.tsx`) en **vakken filteren of sorteren** (`CoursesScreen.tsx`): elk item heeft een eigen `view-transition-name` (`.filter-item` in `ui.css`).
+- **Deadlines filteren of sorteren** (`DeadlinesCard.tsx`, `DeadlinesScreen.tsx`) en **vakken filteren of sorteren** (`CoursesScreen.tsx`): elk item heeft een eigen `view-transition-name` (`.filter-item` in `ui.css`).
 - **Bladeren in de agenda** (`AgendaScreen.tsx` en `agenda.css`): de kalender schuift naar links als je vooruit gaat in de tijd, en naar rechts als je teruggaat.
 
 `withViewTransition.ts` start de overgang en slaat ze over bij `prefers-reduced-motion`.
@@ -79,5 +80,8 @@ Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cas
 - Agenda: buiten deze week is het rooster een herhaling van deze week, over 13 lesweken.
 - Vakken: de volgende les wordt berekend uit het rooster, en de kaarten staan echt op die volgorde. Daardoor wijken de volgorde en de les van Frontend Development af van Figma.
 - Vakken: het venster achter "Open vak" was niet uitgewerkt in Figma, en is in dezelfde stijl bijgemaakt.
+- Deadlines: wat er verschijnt als je een deadline openklapt (uitleg en stappen) was niet uitgewerkt in Figma. Op mobiel staan daar ook het soort opdracht en het gewicht.
+- Deadlines: de kalender vult de breedte van de kaart en toont ook op mobiel de weeknummers en totalen.
+- Deadlines: "Schetsen dataverhaal" is 1 dag op voorhand ingediend; in Figma stond "op de dag zelf", wat niet klopte met de datums.
 - Zoekveld en meldingen in de header hebben nog geen functie.
 - De andere schermen tonen nog een placeholder.

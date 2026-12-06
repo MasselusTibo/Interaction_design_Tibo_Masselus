@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react'
 import { useId } from 'react'
 import { Card } from '../../components/ui/Card'
+import { CheckItem } from '../../components/ui/CheckItem'
 import { IconButton } from '../../components/ui/IconButton'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { initialTasks } from '../../data/mockData'
@@ -47,21 +48,9 @@ export function GoalsCard() {
       <ul role="list" className="task-list">
         {tasks.map((task) => (
           <li key={task.id}>
-            <label className="task">
-              <input
-                type="checkbox"
-                className="visually-hidden"
-                checked={task.done}
-                onChange={() => toggleTask(task.id)}
-              />
-              <svg className="task__box" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="1" y="1" width="22" height="22" rx="4" />
-                <path d="m6 12.5 4 4 8-9" pathLength="1" />
-              </svg>
-              <span>
-                <span className="task__label">{task.label}</span>
-              </span>
-            </label>
+            <CheckItem checked={task.done} onChange={() => toggleTask(task.id)}>
+              {task.label}
+            </CheckItem>
           </li>
         ))}
       </ul>

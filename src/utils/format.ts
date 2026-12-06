@@ -36,6 +36,9 @@ export const formatLongDate = (iso: string) =>
 export const formatWeekdayShort = (iso: string) =>
   new Date(iso).toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '')
 
+/** bv. "18 nov" */
+export const formatShortDate = (iso: string) => `${formatDayNumber(iso)} ${formatMonthShort(iso)}`
+
 /** bv. "november 2026" */
 export const formatMonth = (iso: string) =>
   new Date(iso).toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' })

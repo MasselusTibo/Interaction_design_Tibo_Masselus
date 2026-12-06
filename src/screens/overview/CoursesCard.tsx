@@ -11,7 +11,7 @@ export function CoursesCard() {
         {featuredCourses.map(({ id, name, credits, year, isResit, score, progress, results }) => (
           <li key={id} className="course">
             {/* Dezelfde name: er staat altijd maximaal één vak open */}
-            <details name="overview-course">
+            <details name="overview-course" className="smooth-details">
               <summary>
                 <span className="course__info">
                   <span className="course__name">{name}</span>

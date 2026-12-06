@@ -1,0 +1,492 @@
+@layer layout {
+  .deadlines {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+
+    @container screen (width >= 44rem) {
+      gap: var(--space-4);
+    }
+
+    /* 12 kolommen: lijst 7, zijkolom 5 */
+    @container screen (width >= 60rem) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+
+      > .deadlines__toolbar {
+        grid-column: 1 / -1;
+      }
+
+      > .deadlines__list {
+        grid-column: span 7;
+      }
+
+      > .deadlines__aside {
+        grid-column: span 5;
+      }
+    }
+  }
+
+  .deadlines__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-2);
+  }
+
+  .deadlines__selects {
+    display: grid;
+    /* Naast elkaar als het past, anders onder elkaar */
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    flex: 1 1 100%;
+    gap: var(--space-1) var(--space-2);
+
+    @container screen (width >= 44rem) {
+      flex: 0 0 26rem;
+    }
+  }
+
+  .deadlines__aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+
+    @container screen (44rem <= width < 60rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Lijst ---------- */
+  .deadlines__list {
+    /* De items reageren op de breedte van de lijst, niet op het scherm */
+    container: deadlines / inline-size;
+  }
+
+  .deadlines__empty {
+    color: var(--color-text-secondary);
+  }
+
+  .deadline-group {
+    h2 {
+      color: var(--color-text-secondary);
+      font: var(--text-label-s);
+      text-transform: uppercase;
+
+      span {
+        margin-inline-start: calc(var(--space-1) / 2);
+      }
+    }
+
+    &[data-late] h2 {
+      color: var(--color-text-danger);
+    }
+
+    @container deadlines (width >= 30rem) {
+      h2 {
+        padding-inline: var(--space-2);
+      }
+    }
+  }
+
+  .deadline-item {
+    /* Smal: de achtergrond van een open item steekt 8px uit, zodat de tekst uitgelijnd blijft */
+    margin-inline: calc(var(--space-1) * -1);
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-md);
+    transition: background-color var(--duration-base) var(--ease-out);
+
+    &[open] {
+      background-color: var(--color-bg-subtle);
+
+      .date-block:not(.date-block--danger),
+      .progress {
+        background-color: var(--color-bg-surface);
+      }
+
+      .deadline-item__chevron {
+        rotate: 90deg;
+      }
+    }
+
+    summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: var(--space-2);
+      row-gap: var(--space-1);
+      padding-block: var(--space-2);
+      border-radius: var(--radius-md);
+      list-style: none;
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-out);
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        background-color: var(--color-bg-hover);
+      }
+    }
+
+    .deadline-item__info {
+      display: grid;
+      align-content: start;
+      gap: var(--space-1);
+
+      h3 + p {
+        margin-block-start: calc(var(--space-1) * -1);
+      }
+    }
+
+    .deadline-item__meta {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .deadline-item__progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+
+      svg {
+        flex-shrink: 0;
+        inline-size: var(--size-icon-sm);
+        block-size: var(--size-icon-sm);
+      }
+
+      .progress {
+        max-inline-size: 10rem;
+      }
+    }
+
+    .deadline-item__due {
+      grid-column: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 var(--space-1);
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .deadline-item__note {
+      color: var(--color-text-primary);
+      font: var(--text-label-s);
+
+      &[data-late] {
+        color: var(--color-text-danger);
+      }
+    }
+
+    .deadline-item__chevron {
+      grid-area: 1 / 3;
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      color: var(--color-text-secondary);
+      transition: rotate var(--duration-base) var(--ease-out);
+    }
+
+    .deadline-item__content {
+      display: grid;
+      gap: var(--space-1);
+      padding-block-end: var(--space-2);
+      /* Uitgelijnd met de titel: datumblok + tussenruimte */
+      padding-inline-start: calc(var(--space-6) + var(--space-2));
+
+      legend {
+        padding: 0;
+        font: var(--text-body-m-strong);
+      }
+
+      /* Het vakje staat op de lijn van de tekst, het focuskader erbuiten */
+      .task {
+        margin-inline-start: calc(var(--space-1) * -1);
+      }
+    }
+
+    .deadline-item__wide {
+      display: none;
+    }
+
+    @container deadlines (width >= 30rem) {
+      margin-inline: 0;
+      padding-inline: 0;
+
+      summary {
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        padding-inline: var(--space-2);
+      }
+
+      .deadline-item__due {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: end;
+        gap: var(--space-1);
+      }
+
+      .deadline-item__chevron {
+        grid-area: 1 / 4;
+      }
+
+      .deadline-item__content {
+        padding-inline: calc(var(--space-6) + var(--space-4)) var(--space-2);
+      }
+
+      .deadline-item__wide {
+        display: revert;
+      }
+
+      .deadline-item__narrow {
+        display: none;
+      }
+    }
+  }
+
+  .deadline-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    color: var(--color-text-secondary);
+    font: var(--text-caption);
+
+    > span {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    svg {
+      flex-shrink: 0;
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+    }
+  }
+
+  .deadlines__older {
+    border-block-start: var(--border-width-default) solid var(--color-border-default);
+  }
+
+  .older-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2);
+    padding-block-start: var(--space-2);
+
+    h2 {
+      font: var(--text-body-m-strong);
+    }
+
+    .older-summary__text p {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    .button {
+      grid-column: 1 / -1;
+    }
+
+    @container deadlines (width >= 30rem) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      padding-inline-start: var(--space-2);
+
+      .button {
+        grid-column: auto;
+      }
+    }
+  }
+
+  /* ---------- Kalender (svg) ---------- */
+  .heatmap {
+    inline-size: 100%;
+    block-size: var(--height);
+
+    text {
+      fill: var(--color-text-secondary);
+      font: var(--text-caption);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .heatmap__total {
+      fill: var(--color-text-primary);
+      font: var(--text-label-s);
+    }
+
+    .heatmap__day {
+      /* De dagen verschijnen schuin van linksboven naar rechtsonder */
+      animation: fade-in var(--duration-slow) var(--ease-out) both;
+      animation-delay: calc(var(--index) * 30ms);
+
+      rect {
+        fill: var(--color-bg-subtle);
+      }
+
+      &[data-status] text {
+        font: var(--text-label-s);
+      }
+
+      &[data-status='submitted'] {
+        rect {
+          fill: var(--color-bg-success-subtle);
+        }
+
+        text {
+          fill: var(--color-text-success);
+        }
+      }
+
+      &[data-status='todo'] {
+        rect {
+          fill: var(--color-bg-brand);
+        }
+
+        text {
+          fill: var(--color-text-on-brand);
+        }
+      }
+
+      &[data-status='late'] {
+        rect {
+          fill: var(--color-bg-danger-subtle);
+        }
+
+        text {
+          fill: var(--color-text-danger);
+        }
+      }
+
+      &[data-today] rect {
+        stroke: var(--color-border-brand);
+        stroke-width: 2;
+      }
+    }
+  }
+
+  .legend__item {
+    &.legend__item--submitted::before {
+      background-color: var(--color-chart-3);
+    }
+
+    &.legend__item--todo::before {
+      background-color: var(--color-chart-2);
+    }
+
+    &.legend__item--late::before {
+      background-color: var(--color-text-danger);
+    }
+
+    &.legend__item--submitted-day::before {
+      border: var(--border-width-default) solid var(--color-text-success);
+      background-color: var(--color-bg-success-subtle);
+    }
+
+    &.legend__item--todo-day::before {
+      background-color: var(--color-bg-brand);
+    }
+
+    &.legend__item--late-day::before {
+      border: var(--border-width-default) solid var(--color-text-danger);
+      background-color: var(--color-bg-danger-subtle);
+    }
+
+    &.legend__item--today::before {
+      border: 2px solid var(--color-border-brand);
+      background: none;
+    }
+  }
+
+  .key-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+    gap: var(--space-2);
+
+    > div {
+      padding: var(--space-2);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg-subtle);
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    strong {
+      display: block;
+      color: var(--color-text-primary);
+      font: var(--text-heading-h3);
+    }
+  }
+
+  /* ---------- Per vak (svg) ---------- */
+  .per-course-list {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .per-course {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+
+    .per-course__counts {
+      color: var(--color-text-secondary);
+      font: var(--text-caption);
+    }
+
+    &[data-late] .per-course__counts {
+      color: var(--color-text-danger);
+    }
+
+    .stacked-bar {
+      flex: 1 1 100%;
+      inline-size: 100%;
+      block-size: var(--space-1);
+      margin-block-start: var(--space-1);
+    }
+
+    &.per-course--total {
+      padding-block-end: var(--space-2);
+      border-block-end: var(--border-width-default) solid var(--color-border-default);
+
+      .stacked-bar {
+        block-size: var(--space-2);
+      }
+    }
+  }
+
+  .stacked-bar {
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background-color: var(--color-chart-track);
+
+    /* De balk groeit van links naar rechts */
+    .stacked-bar__segments {
+      animation: bar-extend 800ms var(--ease-out) both;
+    }
+
+    .stacked-bar__segment--submitted {
+      fill: var(--color-chart-3);
+    }
+
+    .stacked-bar__segment--todo {
+      fill: var(--color-chart-2);
+    }
+
+    .stacked-bar__segment--late {
+      fill: var(--color-text-danger);
+    }
+  }
+}
+
+@keyframes bar-extend {
+  from {
+    transform: scaleX(0);
+  }
+}

@@ -11,7 +11,7 @@ import {
   formatWeekdayShort,
   minutesBetween,
 } from '../../utils/format'
-import { lessonsOn, schoolWeek, TODAY } from './calendar'
+import { lessonsOn, schoolWeek, TODAY } from '../../utils/calendar'
 
 const FIRST_HOUR = 8
 const HOURS = Array.from({ length: 10 }, (_, index) => `${String(FIRST_HOUR + index).padStart(2, '0')}:00`)

@@ -4,6 +4,7 @@ import { useHashRoute } from '../../hooks/useHashRoute'
 import { useTheme } from '../../hooks/useTheme'
 import { AgendaScreen } from '../../screens/agenda/AgendaScreen'
 import { CoursesScreen } from '../../screens/courses/CoursesScreen'
+import { DeadlinesScreen } from '../../screens/deadlines/DeadlinesScreen'
 import { OverviewScreen } from '../../screens/overview/OverviewScreen'
 import { ScreenPlaceholder } from '../../screens/ScreenPlaceholder'
 import type { ScreenMeta } from '../../types'
@@ -21,6 +22,8 @@ function Screen({ meta }: { meta: ScreenMeta }) {
       return <AgendaScreen />
     case 'vakken':
       return <CoursesScreen />
+    case 'deadlines':
+      return <DeadlinesScreen />
     default:
       return <ScreenPlaceholder meta={meta} />
   }

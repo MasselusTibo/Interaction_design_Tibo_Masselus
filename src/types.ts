@@ -37,6 +37,23 @@ export interface Deadline {
   /** Lokale datum en tijd, bv. 2026-11-18T23:59 */
   due: string
   status: DeadlineStatus
+  /** Soort opdracht, bv. "Quiz" */
+  kind: string
+  /** Percentage van het eindcijfer */
+  weight: number
+  /** "Individueel" of "Groep van 3" */
+  group: string
+  /** Hoe je indient, of de feedback als dat al gebeurd is */
+  submission: string
+  description: string
+  steps?: DeadlineStep[]
+  submittedOn?: string
+  resubmitUntil?: string
+}
+
+export interface DeadlineStep {
+  label: string
+  done: boolean
 }
 
 export type LessonType = 'les' | 'labo' | 'online' | 'examen'

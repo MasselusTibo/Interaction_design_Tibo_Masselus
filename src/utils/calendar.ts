@@ -1,5 +1,5 @@
-import { calendarLessons, NOW } from '../../data/mockData'
-import { addDays, weekdayIndex } from '../../utils/format'
+import { calendarLessons, NOW } from '../data/mockData'
+import { addDays, daysBetween, weekdayIndex } from './format'
 
 export type CalendarView = 'day' | 'week' | 'month'
 
@@ -40,4 +40,10 @@ export function firstSchoolDayOfMonth(day: string, step: -1 | 1) {
   let result = firstOfMonth(addDays(firstOfMonth(day), step === 1 ? 31 : -1))
   while (!isSchoolDay(result)) result = addDays(result, 1)
   return result
+}
+
+/** ISO-weeknummer van een maandag: week 1 is de week met de eerste donderdag van het jaar. */
+export function isoWeek(monday: string) {
+  const thursday = addDays(monday, 3)
+  return Math.floor(daysBetween(`${thursday.slice(0, 4)}-01-01`, thursday) / 7) + 1
 }

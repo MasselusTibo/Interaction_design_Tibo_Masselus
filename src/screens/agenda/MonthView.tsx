@@ -1,5 +1,5 @@
 import { formatDayNumber, formatLongDate, formatMonth, formatWeekdayShort, pluralize } from '../../utils/format'
-import { isSameMonth, isSchoolDay, lessonsOn, monthWeeks, TODAY } from './calendar'
+import { isSameMonth, isSchoolDay, lessonsOn, monthWeeks, TODAY } from '../../utils/calendar'
 
 interface MonthViewProps {
   day: string

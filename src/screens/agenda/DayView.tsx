@@ -1,7 +1,7 @@
 import { Card } from '../../components/ui/Card'
 import { LessonList } from '../../components/ui/LessonList'
 import { capitalize, formatDayNumber, formatLongDate, formatWeekdayShort } from '../../utils/format'
-import { lessonsOn, schoolWeek, TODAY } from './calendar'
+import { lessonsOn, schoolWeek, TODAY } from '../../utils/calendar'
 
 interface DayViewProps {
   day: string
