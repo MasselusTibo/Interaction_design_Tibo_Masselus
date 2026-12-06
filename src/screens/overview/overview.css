@@ -82,6 +82,9 @@
     .badge {
       grid-column: 2;
       justify-self: start;
+      /* Met een heel grote lettergrootte loopt de tekst door op een tweede regel */
+      max-inline-size: 100%;
+      white-space: normal;
     }
 
     .deadline__chevron {

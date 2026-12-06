@@ -4,7 +4,7 @@ Eindopdracht Design & Frontend (Howest MCT). Frontend van het Figma-design, gebo
 
 ## Opstarten
 
-Vereist: Node.js 20 of hoger.
+Vereist: Node.js 20.19 of hoger (of 22.12 en hoger).
 
 ```bash
 npm install

@@ -483,6 +483,8 @@
 
   .lesson {
     display: flex;
+    /* Met een heel grote lettergrootte komt de les onder het uur te staan */
+    flex-wrap: wrap;
     gap: var(--space-2);
     padding: var(--space-2);
     border: var(--border-width-default) solid transparent;
@@ -501,7 +503,7 @@
     }
 
     .lesson__info {
-      flex: 1;
+      flex: 1 1 8rem;
       min-inline-size: 0;
       overflow-wrap: anywhere;
       padding-inline-start: var(--space-2);

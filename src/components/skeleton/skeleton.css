@@ -68,6 +68,11 @@
       flex: 1;
       min-inline-size: 0;
     }
+
+    /* De badge rechts krimpt als er met een grote lettergrootte te weinig plaats is */
+    > .skeleton--pill {
+      flex-shrink: 1;
+    }
   }
 
   .skeleton-chart {

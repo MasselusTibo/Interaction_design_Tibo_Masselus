@@ -173,6 +173,12 @@
       gap: 0 var(--space-1);
       color: var(--color-text-secondary);
       font: var(--text-caption);
+
+      /* Met een heel grote lettergrootte loopt de tekst door op een tweede regel */
+      .badge {
+        max-inline-size: 100%;
+        white-space: normal;
+      }
     }
 
     .deadline-item__note {
