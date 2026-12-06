@@ -58,16 +58,14 @@ export function AppShell() {
       ? { ...screens.berichten, eyebrow: messages.unread.length > 0 ? `${messages.unread.length} ongelezen` : 'Alles gelezen' }
       : screens[screen]
   const titleRef = useRef<HTMLHeadingElement>(null)
-  const isFirstRender = useRef(true)
+  const focusedScreen = useRef(screen)
 
   useEffect(() => {
     document.title = `${meta.label} · Studiekompas`
 
     // Focus naar de titel van het nieuwe scherm (niet bij de eerste keer laden)
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
+    if (focusedScreen.current === screen) return
+    focusedScreen.current = screen
     titleRef.current?.focus({ preventScroll: true })
     window.scrollTo({ top: 0 })
   }, [screen, meta.label])

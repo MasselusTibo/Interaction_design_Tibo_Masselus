@@ -1,8 +1,4 @@
-/*
- * Cascade layers: de volgorde hieronder bepaalt de specificiteit tussen de lagen.
- * Een regel in een latere laag wint altijd van een eerdere laag,
- * ongeacht de selector-specificiteit.
- */
+
 @layer reset, tokens, base, layout, components, utilities;
 
 @import './styles/reset.css';

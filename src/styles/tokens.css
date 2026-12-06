@@ -1,17 +1,3 @@
-/*
- * Design tokens — 1-op-1 overgenomen uit de Figma local variables.
- *
- * Laag 1: base tokens   (--base-*)   het ruwe palet, nooit rechtstreeks in componenten gebruiken.
- * Laag 2: design tokens (--color-*)  semantisch: waar dient een kleur voor. Elke design token
- *                                    verwijst naar een base token, met een light- en dark-waarde.
- *
- * Light/dark: `color-scheme: light dark` laat de browser de instelling van het besturingssysteem
- * volgen; light-dark() kiest per token de juiste base token. Met [data-theme] op <html> kan de
- * gebruiker dit in de app overschrijven (Licht / Donker / Systeem).
- *
- * Maten staan in rem (1rem = 16px) zodat de lettergrootte van de gebruiker gerespecteerd wordt.
- * Alles valt op een 8px-grid (0.5rem).
- */
 
 @layer tokens {
   :root {

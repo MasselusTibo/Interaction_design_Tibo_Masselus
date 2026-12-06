@@ -10,7 +10,20 @@
       grid-auto-flow: dense;
       gap: var(--space-4);
       /* Tab-volgorde volgt de visuele volgorde, ook als het raster kaarten verplaatst */
-      reading-flow: grid-rows;
+      reading-flow: source-order;
+
+      > .overview__kpis {
+        reading-order: -3;
+      }
+
+      > .overview__today {
+        reading-order: -2;
+      }
+
+      /* Vult het gat naast het lesrooster */
+      > .overview__credits {
+        reading-order: -1;
+      }
 
       > :is(.overview__kpis, .overview__deadlines, .overview__study, .overview__messages) {
         grid-column: 1 / -1;
@@ -31,14 +44,20 @@
 
       > .overview__deadlines {
         grid-area: 2 / 1 / auto / span 8;
+        reading-order: -2;
       }
 
       > .overview__today {
         grid-area: 2 / 9 / auto / span 4;
+        reading-order: -1;
       }
 
       > .overview__study {
         grid-column: span 8;
+      }
+
+      > .overview__credits {
+        reading-order: 0;
       }
     }
   }

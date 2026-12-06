@@ -87,26 +87,5 @@ Ook gebruikt: customizable select (`appearance: base-select`, `Select.tsx`), cas
 ## Afwijkingen van het design
 
 - De skeletons tijdens het laden zijn niet uitgewerkt in Figma.
-- Deadlines: wat te laat is staat bovenaan, gevolgd door wat eerst moet. In Figma stond de lijst niet op volgorde.
-- De kaart met lessen heet "Lesrooster" in plaats van "Vandaag", omdat ze ook de hele week kan tonen.
-- Weekdoelen: het invoerveld voor een nieuwe taak staat er altijd, in plaats van achter een knop.
-- Grafiek: de oude balken zakken niet eerst weg; enkel de nieuwe groeien.
-- Vakken openklappen gebeurt met `<details>` en CSS in plaats van met een view transition.
-- Agenda, mobiel: ook hier staan knoppen voor vorige/volgende week en "Vandaag". In Figma kon je op mobiel niet naar een andere week.
-- Agenda: de maandweergave en de details van een les zijn niet uitgewerkt in Figma, en dus in dezelfde stijl bijgemaakt.
-- Agenda: vaknamen lopen over twee regels in plaats van afgekapt te worden, en boven de titel staat de datum van vandaag in plaats van de week (die staat al naast de knoppen).
-- Agenda: buiten deze week is het rooster een herhaling van deze week, over 13 lesweken.
-- Vakken: de volgende les wordt berekend uit het rooster, en de kaarten staan echt op die volgorde. Daardoor wijken de volgorde en de les van Frontend Development af van Figma.
-- Vakken: het venster achter "Open vak" was niet uitgewerkt in Figma, en is in dezelfde stijl bijgemaakt.
-- Deadlines: wat er verschijnt als je een deadline openklapt (uitleg en stappen) was niet uitgewerkt in Figma. Op mobiel staan daar ook het soort opdracht en het gewicht.
-- Deadlines: de kalender vult de breedte van de kaart en toont ook op mobiel de weeknummers en totalen.
-- Deadlines: "Schetsen dataverhaal" is 1 dag op voorhand ingediend; in Figma stond "op de dag zelf", wat niet klopte met de datums.
-- Resultaten: in Figma stonden maar 3 van de 8 geslaagde vakken uit jaar 1. De 5 andere zijn toegevoegd, zodat 8 / 10 vakken en 50 SP kloppen met de tabel. Ook Creative Lab (nog geen score) staat erbij.
-- Resultaten: de tabel heeft ook op desktop een titel, en op mobiel staat bij een tussentijdse score een * in plaats van "(tussentijds)".
-- Berichten, mobiel: in Figma was enkel de lijst uitgewerkt. Een bericht opent er op de plaats van de lijst, met een link terug. De lijst toont daar geen gekozen bericht.
-- Berichten: de inhoud van de andere berichten en de verstuurde antwoorden zijn bijgemaakt. De bijlage is een echte, kleine pdf, dus de grootte verschilt van Figma.
-- Berichten: is het bericht nog ongelezen, dan staat er "Markeer als gelezen" op de knop.
-- Instellingen: de vensters achter "Profiel bewerken", "Wachtwoord wijzigen" en "Afmelden" waren niet uitgewerkt in Figma. Er is geen server, dus het wachtwoord wordt niet echt gewijzigd.
-- Instellingen: "Gekoppelde agenda (iCal)" is "Agenda downloaden (iCal)" geworden, en downloadt het rooster als `.ics`-bestand.
-- Instellingen: de app bestaat enkel in het Nederlands, dus Engels staat uit in de keuzelijst. De keuzes bij Meldingen worden bewaard, maar er worden geen meldingen verstuurd.
-- Zoekveld en meldingen in de header hebben geen functie.
+- Het zoekveld en de meldingen in de header staan in het design, maar hebben geen functie.
+- Instellingen: er is geen server. Het wachtwoord wordt dus niet echt gewijzigd, er worden geen meldingen verstuurd (de keuzes worden wel bewaard) en Engels staat uit in de keuzelijst.
