@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ScreenId } from '../types'
 import { withViewTransition } from './withViewTransition'
 
-const LOADING_MS = 2000
+const LOADING_MS = 1000
 
 export function useScreenLoading(screen: ScreenId) {
   const [loadedScreen, setLoadedScreen] = useState<ScreenId | null>(null)
